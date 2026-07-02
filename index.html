@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator Prompt Video AI</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f2f5;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h2 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #34495e;
+        }
+        input[type="text"], textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+        input[type="text"]:focus, textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            color: white;
+            transition: background-color 0.3s;
+        }
+        .btn-generate {
+            background-color: #3498db;
+            flex: 1;
+        }
+        .btn-generate:hover {
+            background-color: #2980b9;
+        }
+        .btn-copy {
+            background-color: #2ecc71;
+            flex: 1;
+        }
+        .btn-copy:hover {
+            background-color: #27ae60;
+        }
+        .output-section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px dashed #bdc3c7;
+        }
+        textarea#output {
+            height: 350px;
+            background-color: #f8f9f9;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🎥 Generator Prompt Video AI</h2>
+
+    <div class="form-group">
+        <label>Karakter Utama</label>
+        <input type="text" id="karakter" value="anak kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik">
+    </div>
+    <div class="form-group">
+        <label>Ciri Fisik</label>
+        <input type="text" id="ciriFisik" value="mata besar kuning-hijau, hidung merah muda, bantal kaki merah muda, dan ekor mengembang">
+    </div>
+    <div class="form-group">
+        <label>Anatomi</label>
+        <input type="text" id="anatomi" value="ANTROPOMORFIK mutlak (berpostur manusia, berdiri tegak dengan 2 kaki)">
+    </div>
+    <div class="form-group">
+        <label>Pakaian</label>
+        <input type="text" id="pakaian" value="kemeja putih dan dasi merah">
+    </div>
+    
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+    
+    <div class="form-group">
+        <label>Aksi Detik 0-3</label>
+        <input type="text" id="aksi1" value="Kucing duduk tegak di kursi kantor, mengetik cepat di laptop.">
+    </div>
+    <div class="form-group">
+        <label>Aksi Detik 4-6</label>
+        <input type="text" id="aksi2" value="Tiba-tiba layar menjadi biru (error).">
+    </div>
+    <div class="form-group">
+        <label>Aksi Detik 7-10</label>
+        <input type="text" id="aksi3" value="Si kucing mengangkat kedua tangannya memegang kepala dengan panik, lalu menenggelamkan wajahnya ke meja.">
+    </div>
+    
+    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
+
+    <div class="form-group">
+        <label>Latar Belakang</label>
+        <input type="text" id="latar" value="ruang kantor yang sibuk.">
+    </div>
+    <div class="form-group">
+        <label>Suasana / Pencahayaan</label>
+        <input type="text" id="suasana" value="cahaya lampu dan sore hari.">
+    </div>
+    <div class="form-group">
+        <label>Pergerakan Kamera</label>
+        <input type="text" id="kamera" value="statik, awalnya diam lalu ikut bergerak.">
+    </div>
+    <div class="form-group">
+        <label>Instruksi Mutlak (Negative Prompt / Batasan)</label>
+        <input type="text" id="instruksi" value="Kucing harus tetap berpostur manusia bipedal sepanjang 10 detik tanpa kembali merangkak, tidak ada manusia, jika ada karakter hewan lain tetap ANTROPOMORFIK mutlak">
+    </div>
+
+    <div class="button-group">
+        <button class="btn-generate" onclick="generatePrompt()">Generate Prompt 🪄</button>
+    </div>
+
+    <div class="output-section">
+        <label>Hasil Prompt Final:</label>
+        <textarea id="output" readonly></textarea>
+        <div class="button-group">
+            <button class="btn-copy" onclick="copyPrompt()">Copy ke Clipboard 📋</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Fungsi untuk merangkai teks prompt
+    function generatePrompt() {
+        const karakter = document.getElementById('karakter').value;
+        const ciriFisik = document.getElementById('ciriFisik').value;
+        const anatomi = document.getElementById('anatomi').value;
+        const pakaian = document.getElementById('pakaian').value;
+        const aksi1 = document.getElementById('aksi1').value;
+        const aksi2 = document.getElementById('aksi2').value;
+        const aksi3 = document.getElementById('aksi3').value;
+        const latar = document.getElementById('latar').value;
+        const suasana = document.getElementById('suasana').value;
+        const kamera = document.getElementById('kamera').value;
+        const instruksi = document.getElementById('instruksi').value;
+
+        // Menggabungkan semua input menjadi satu template literal
+        const hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${karakter}. Ia memiliki ${ciriFisik}.
+
+Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${anatomi}. Kucing ini mengenakan ${pakaian}.
+
+[Sekuens Pergerakan Waktu]
+
+Detik 0-3: ${aksi1}
+
+Detik 4-6: ${aksi2}
+
+Detik 7-10: ${aksi3}
+
+Latar belakang: ${latar}
+Suasana: ${suasana}
+Pergerakan Kamera: ${kamera}
+
+(Instruksi Mutlak: ${instruksi}).`;
+
+        // Memasukkan hasil ke dalam textarea output
+        document.getElementById('output').value = hasilPrompt;
+    }
+
+    // Fungsi untuk menyalin teks ke clipboard
+    function copyPrompt() {
+        const outputTextarea = document.getElementById('output');
+        
+        if (outputTextarea.value === "") {
+            alert("Silakan klik 'Generate Prompt' terlebih dahulu sebelum menyalin.");
+            return;
+        }
+
+        outputTextarea.select();
+        outputTextarea.setSelectionRange(0, 99999); // Untuk perangkat mobile
+
+        navigator.clipboard.writeText(outputTextarea.value).then(() => {
+            alert("Prompt berhasil disalin! 🚀");
+        }).catch(err => {
+            alert("Gagal menyalin teks: ", err);
+        });
+    }
+
+    // Generate otomatis saat pertama kali dibuka
+    window.onload = generatePrompt;
+</script>
+
+</body>
+</html>
