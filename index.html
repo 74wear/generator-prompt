@@ -47,17 +47,16 @@
             outline: none;
             box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
         }
-        .button-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 20px;
-        }
-        /* Style khusus untuk tombol agar bisa vertikal di bawah generate */
         .button-group-vertical {
             display: flex;
             flex-direction: column;
             gap: 10px;
             margin-top: 20px;
+        }
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
         }
         button {
             padding: 12px 20px;
@@ -100,6 +99,10 @@
             background-color: #f8f9f9;
             resize: vertical;
         }
+        textarea#alurCerita {
+            height: 100px;
+            resize: vertical;
+        }
     </style>
 </head>
 <body>
@@ -127,16 +130,8 @@
     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
     
     <div class="form-group">
-        <label>Aksi Detik 0-3</label>
-        <input type="text" id="aksi1" value="Kucing duduk tegak di kursi kantor, mengetik cepat di laptop.">
-    </div>
-    <div class="form-group">
-        <label>Aksi Detik 4-6</label>
-        <input type="text" id="aksi2" value="Tiba-tiba layar menjadi biru (error).">
-    </div>
-    <div class="form-group">
-        <label>Aksi Detik 7-10</label>
-        <input type="text" id="aksi3" value="Si kucing mengangkat kedua tangannya memegang kepala dengan panik, lalu menenggelamkan wajahnya ke meja.">
+        <label>Alur Cerita (Sekuens Aksi Bersambung)</label>
+        <textarea id="alurCerita">Awalnya, si kucing duduk tegak di kursi kantor sambil mengetik cepat di laptop. Tiba-tiba, layar berubah menjadi biru akibat error. Menyadari hal itu, ia langsung mengangkat kedua tangannya memegang kepala dengan panik, lalu perlahan menenggelamkan wajahnya ke meja.</textarea>
     </div>
     
     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
@@ -151,11 +146,11 @@
     </div>
     <div class="form-group">
         <label>Pergerakan Kamera</label>
-        <input type="text" id="kamera" value="statik, awalnya diam lalu ikut bergerak.">
+        <input type="text" id="kamera" value="statik, awalnya diam lalu ikut bergerak perlahan mendekat.">
     </div>
     <div class="form-group">
-        <label>Instruksi Mutlak (Negative Prompt / Batasan)</label>
-        <input type="text" id="instruksi" value="Kucing harus tetap berpostur manusia bipedal sepanjang 10 detik tanpa kembali merangkak, tidak ada manusia, jika ada karakter hewan lain tetap ANTROPOMORFIK mutlak">
+        <label>Instruksi Mutlak (Penegasan Karakter)</label>
+        <input type="text" id="instruksi" value="Dunia ini eksklusif hanya dihuni oleh hewan antropomorfik. Semua karakter yang muncul di layar, termasuk figuran di latar belakang, wajib berupa hewan bipedal (berdiri tegak dengan dua kaki) bergaya karakter fiksi.">
     </div>
 
     <div class="button-group-vertical">
@@ -173,32 +168,23 @@
 </div>
 
 <script>
-    // Fungsi untuk merangkai teks prompt
     function generatePrompt() {
         const karakter = document.getElementById('karakter').value;
         const ciriFisik = document.getElementById('ciriFisik').value;
         const anatomi = document.getElementById('anatomi').value;
         const pakaian = document.getElementById('pakaian').value;
-        const aksi1 = document.getElementById('aksi1').value;
-        const aksi2 = document.getElementById('aksi2').value;
-        const aksi3 = document.getElementById('aksi3').value;
+        const alurCerita = document.getElementById('alurCerita').value;
         const latar = document.getElementById('latar').value;
         const suasana = document.getElementById('suasana').value;
         const kamera = document.getElementById('kamera').value;
         const instruksi = document.getElementById('instruksi').value;
 
-        // Menggabungkan semua input menjadi satu template literal
         const hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${karakter}. Ia memiliki ${ciriFisik}.
 
-Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${anatomi}. Kucing ini mengenakan ${pakaian}.
+Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${anatomi}. Karakter ini mengenakan ${pakaian}.
 
-[Sekuens Pergerakan Waktu]
-
-Detik 0-3: ${aksi1}
-
-Detik 4-6: ${aksi2}
-
-Detik 7-10: ${aksi3}
+[Alur Cerita]
+${alurCerita}
 
 Latar belakang: ${latar}
 Suasana: ${suasana}
@@ -206,23 +192,18 @@ Pergerakan Kamera: ${kamera}
 
 (Instruksi Mutlak: ${instruksi}).`;
 
-        // Memasukkan hasil ke dalam textarea output
         document.getElementById('output').value = hasilPrompt;
     }
 
-    // Fungsi BARU untuk mengosongkan nilai yang diminta
     function clearValues() {
         document.getElementById('pakaian').value = "";
-        document.getElementById('aksi1').value = "";
-        document.getElementById('aksi2').value = "";
-        document.getElementById('aksi3').value = "";
+        document.getElementById('alurCerita').value = "";
         document.getElementById('latar').value = "";
         document.getElementById('suasana').value = "";
         document.getElementById('kamera').value = "";
         document.getElementById('output').value = "";
     }
 
-    // Fungsi untuk menyalin teks ke clipboard
     function copyPrompt() {
         const outputTextarea = document.getElementById('output');
         
@@ -232,7 +213,7 @@ Pergerakan Kamera: ${kamera}
         }
 
         outputTextarea.select();
-        outputTextarea.setSelectionRange(0, 99999); // Untuk perangkat mobile
+        outputTextarea.setSelectionRange(0, 99999); 
 
         navigator.clipboard.writeText(outputTextarea.value).then(() => {
             alert("Prompt berhasil disalin! 🚀");
@@ -241,7 +222,6 @@ Pergerakan Kamera: ${kamera}
         });
     }
 
-    // Generate otomatis saat pertama kali dibuka
     window.onload = generatePrompt;
 </script>
 
