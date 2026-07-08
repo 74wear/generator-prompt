@@ -52,6 +52,13 @@
             gap: 10px;
             margin-top: 20px;
         }
+        /* Style khusus untuk tombol agar bisa vertikal di bawah generate */
+        .button-group-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 20px;
+        }
         button {
             padding: 12px 20px;
             border: none;
@@ -64,10 +71,17 @@
         }
         .btn-generate {
             background-color: #3498db;
-            flex: 1;
+            width: 100%;
         }
         .btn-generate:hover {
             background-color: #2980b9;
+        }
+        .btn-clear {
+            background-color: #e74c3c;
+            width: 100%;
+        }
+        .btn-clear:hover {
+            background-color: #c0392b;
         }
         .btn-copy {
             background-color: #2ecc71;
@@ -91,11 +105,11 @@
 <body>
 
 <div class="container">
-    <h2>🎥 Generator Prompt Video AI</h2>
+    <h2>🎥 FLOW Generator Prompt Video AI</h2>
 
     <div class="form-group">
         <label>Karakter Utama</label>
-        <input type="text" id="karakter" value="anak kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik">
+        <input type="text" id="karakter" value="kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik">
     </div>
     <div class="form-group">
         <label>Ciri Fisik</label>
@@ -144,8 +158,9 @@
         <input type="text" id="instruksi" value="Kucing harus tetap berpostur manusia bipedal sepanjang 10 detik tanpa kembali merangkak, tidak ada manusia, jika ada karakter hewan lain tetap ANTROPOMORFIK mutlak">
     </div>
 
-    <div class="button-group">
+    <div class="button-group-vertical">
         <button class="btn-generate" onclick="generatePrompt()">Generate Prompt 🪄</button>
+        <button class="btn-clear" onclick="clearValues()">Clear Value 🗑️</button>
     </div>
 
     <div class="output-section">
@@ -193,6 +208,18 @@ Pergerakan Kamera: ${kamera}
 
         // Memasukkan hasil ke dalam textarea output
         document.getElementById('output').value = hasilPrompt;
+    }
+
+    // Fungsi BARU untuk mengosongkan nilai yang diminta
+    function clearValues() {
+        document.getElementById('pakaian').value = "";
+        document.getElementById('aksi1').value = "";
+        document.getElementById('aksi2').value = "";
+        document.getElementById('aksi3').value = "";
+        document.getElementById('latar').value = "";
+        document.getElementById('suasana').value = "";
+        document.getElementById('kamera').value = "";
+        document.getElementById('output').value = "";
     }
 
     // Fungsi untuk menyalin teks ke clipboard
