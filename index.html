@@ -99,11 +99,15 @@
             color: white;
             transition: background-color 0.3s;
         }
+        button:disabled {
+            background-color: #95a5a6 !important;
+            cursor: not-allowed;
+        }
         .btn-generate {
             background-color: #3498db;
             width: 100%;
         }
-        .btn-generate:hover {
+        .btn-generate:hover:not(:disabled) {
             background-color: #2980b9;
         }
         .btn-clear {
@@ -205,7 +209,7 @@
 </div>
 
 <script>
-    // Kamus Bahasa (Translations)
+    // Kamus Bahasa & Nilai Bawaan (Default Values)
     const translations = {
         id: {
             lbl_karakter: "Karakter Utama",
@@ -222,7 +226,6 @@
             btn_clear: "Clear Value 🗑️",
             btn_copy: "Copy ke Clipboard 📋",
             
-            // Default Form Values
             def_karakter: "kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik",
             def_ciriFisik: "mata besar kuning-hijau, hidung merah muda, bantal kaki merah muda, dan ekor mengembang",
             def_anatomi: "ANTROPOMORFIK mutlak (berpostur manusia, berdiri tegak dengan 2 kaki)",
@@ -233,10 +236,10 @@
             def_kamera: "statik, awalnya diam lalu ikut bergerak perlahan mendekat.",
             def_instruksi: "Dunia ini eksklusif hanya dihuni oleh hewan antropomorfik. Semua karakter yang muncul di layar, termasuk figuran di latar belakang, wajib berupa hewan bipedal (berdiri tegak dengan dua kaki) bergaya karakter fiksi.",
 
-            // Alerts
             alert_empty: "Silakan klik 'Generate Prompt' terlebih dahulu sebelum menyalin.",
             alert_success: "Prompt berhasil disalin! 🚀",
-            alert_fail: "Gagal menyalin teks: "
+            alert_fail: "Gagal menyalin teks: ",
+            txt_loading: "Menerjemahkan & Memproses... ⏳"
         },
         en: {
             lbl_karakter: "Main Character",
@@ -253,7 +256,6 @@
             btn_clear: "Clear Value 🗑️",
             btn_copy: "Copy to Clipboard 📋",
             
-            // Default Form Values
             def_karakter: "fluffy Persian cat with very thick, peach-cream colored fur",
             def_ciriFisik: "big yellow-green eyes, pink nose, pink paw pads, and a fluffy tail",
             def_anatomi: "strictly ANTHROPOMORPHIC (human posture, standing upright on 2 legs)",
@@ -264,25 +266,42 @@
             def_kamera: "static initially, then slowly zooms in.",
             def_instruksi: "This world is exclusively inhabited by anthropomorphic animals. All characters appearing on screen, including background extras, must be bipedal animals (standing on two legs) in a fictional character style.",
 
-            // Alerts
             alert_empty: "Please click 'Generate Prompt' before copying.",
             alert_success: "Prompt successfully copied! 🚀",
-            alert_fail: "Failed to copy text: "
+            alert_fail: "Failed to copy text: ",
+            txt_loading: "Translating & Processing... ⏳"
         }
     };
 
     let currentLang = localStorage.getItem('app_lang') || 'id';
+    let isFirstLoad = true;
+    const inputIds = ['karakter', 'ciriFisik', 'anatomi', 'pakaian', 'alurCerita', 'latar', 'suasana', 'kamera', 'instruksi'];
+
+    // Fungsi Fetch API Google Translate
+    async function translateText(text, targetLang) {
+        if (!text.trim()) return "";
+        try {
+            // sl=auto akan mendeteksi bahasa sumber otomatis
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
+            const response = await fetch(url);
+            const data = await response.json();
+            return data[0].map(item => item[0]).join("");
+        } catch (error) {
+            console.error("Gagal menerjemahkan:", error);
+            return text; // Kembalikan teks asli jika API gagal
+        }
+    }
 
     function setLanguage(lang) {
+        if (lang === currentLang && !isFirstLoad) return;
         currentLang = lang;
         localStorage.setItem('app_lang', lang);
 
-        // Update Tombol Aktif
+        // Update Tombol Aktif & Teks UI
         document.getElementById('btn-id').classList.toggle('active', lang === 'id');
         document.getElementById('btn-en').classList.toggle('active', lang === 'en');
         document.documentElement.lang = lang;
 
-        // Update Label UI & Tombol
         document.querySelectorAll('[data-i18n]').forEach(el => {
             const key = el.getAttribute('data-i18n');
             if (translations[lang][key]) {
@@ -290,63 +309,90 @@
             }
         });
 
-        // Set Default Value pada Form
-        document.getElementById('karakter').value = translations[lang].def_karakter;
-        document.getElementById('ciriFisik').value = translations[lang].def_ciriFisik;
-        document.getElementById('anatomi').value = translations[lang].def_anatomi;
-        document.getElementById('pakaian').value = translations[lang].def_pakaian;
-        document.getElementById('alurCerita').value = translations[lang].def_alurCerita;
-        document.getElementById('latar').value = translations[lang].def_latar;
-        document.getElementById('suasana').value = translations[lang].def_suasana;
-        document.getElementById('kamera').value = translations[lang].def_kamera;
-        document.getElementById('instruksi').value = translations[lang].def_instruksi;
-
-        // Regenerate prompt sesuai bahasa yang dipilih
-        generatePrompt();
+        if (isFirstLoad) {
+            // Saat pertama dimuat, berikan nilai bawaan tanpa terjemahan
+            inputIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el.value) el.value = translations[lang]["def_" + id];
+            });
+            isFirstLoad = false;
+            generatePrompt(); 
+        } else {
+            // Jika user secara manual mengganti bahasa, langsung generate ulang & terjemahkan
+            generatePrompt();
+        }
     }
 
-    function generatePrompt() {
-        const karakter = document.getElementById('karakter').value;
-        const ciriFisik = document.getElementById('ciriFisik').value;
-        const anatomi = document.getElementById('anatomi').value;
-        const pakaian = document.getElementById('pakaian').value;
-        const alurCerita = document.getElementById('alurCerita').value;
-        const latar = document.getElementById('latar').value;
-        const suasana = document.getElementById('suasana').value;
-        const kamera = document.getElementById('kamera').value;
-        const instruksi = document.getElementById('instruksi').value;
+    async function generatePrompt() {
+        const btn = document.querySelector('.btn-generate');
+        const originalText = translations[currentLang].btn_generate;
+        
+        // Ubah tombol jadi loading karena kita akan hit API
+        btn.textContent = translations[currentLang].txt_loading;
+        btn.disabled = true;
 
+        let vals = {};
+        const otherLang = currentLang === 'id' ? 'en' : 'id';
+
+        // 1. Loop semua input & terjemahkan jika nilainya hasil ketikan user
+        await Promise.all(inputIds.map(async (id) => {
+            const el = document.getElementById(id);
+            let text = el.value.trim();
+            
+            if (text === "") {
+                vals[id] = "";
+            } else if (text === translations[otherLang]["def_" + id]) {
+                // Jika isinya adalah teks bawaan (default) dari bahasa sebelumnya, 
+                // cukup ganti silang ke bawaan bahasa target agar menghemat API
+                text = translations[currentLang]["def_" + id];
+                el.value = text;
+                vals[id] = text;
+            } else if (text === translations[currentLang]["def_" + id]) {
+                // Jika sudah merupakan bawaan bahasa saat ini, biarkan saja
+                vals[id] = text;
+            } else {
+                // JIKA USER MENGETIK INPUT CUSTOM, TERJEMAHKAN OTOMATIS!
+                text = await translateText(text, currentLang);
+                el.value = text; // Tampilkan teks yang sudah diterjemahkan kembali ke dalam input box
+                vals[id] = text;
+            }
+        }));
+
+        // 2. Merakit Hasil Akhir berdasarkan bahasa
         let hasilPrompt = "";
-
         if (currentLang === 'id') {
-            hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${karakter}. Ia memiliki ${ciriFisik}.
+            hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${vals.karakter}. Ia memiliki ${vals.ciriFisik}.
 
-Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${anatomi}. Karakter ini mengenakan ${pakaian}.
+Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${vals.anatomi}. Karakter ini mengenakan ${vals.pakaian}.
 
 [Alur Cerita]
-${alurCerita}
+${vals.alurCerita}
 
-Latar belakang: ${latar}
-Suasana: ${suasana}
-Pergerakan Kamera: ${kamera}
+Latar belakang: ${vals.latar}
+Suasana: ${vals.suasana}
+Pergerakan Kamera: ${vals.kamera}
 
-(Instruksi Mutlak: ${instruksi}).`;
+(Instruksi Mutlak: ${vals.instruksi}).`;
         } else {
-            hasilPrompt = `Use the character from the attached reference image as the main subject. Specifically, this character is a ${karakter}. It has ${ciriFisik}.
+            hasilPrompt = `Use the character from the attached reference image as the main subject. Specifically, this character is a ${vals.karakter}. It has ${vals.ciriFisik}.
 
-Retain its original face and markings, but change its anatomy to ${anatomi}. The character is wearing ${pakaian}.
+Retain its original face and markings, but change its anatomy to ${vals.anatomi}. The character is wearing ${vals.pakaian}.
 
 [Storyline]
-${alurCerita}
+${vals.alurCerita}
 
-Background: ${latar}
-Atmosphere: ${suasana}
-Camera Movement: ${kamera}
+Background: ${vals.latar}
+Atmosphere: ${vals.suasana}
+Camera Movement: ${vals.kamera}
 
-(Absolute Instruction: ${instruksi}).`;
+(Absolute Instruction: ${vals.instruksi}).`;
         }
 
         document.getElementById('output').value = hasilPrompt;
+
+        // Kembalikan status tombol
+        btn.textContent = originalText;
+        btn.disabled = false;
     }
 
     function clearValues() {
@@ -376,7 +422,7 @@ Camera Movement: ${kamera}
         });
     }
 
-    // Inisialisasi bahasa saat pertama dibuka
+    // Inisialisasi saat pertama web dibuka
     window.onload = () => setLanguage(currentLang);
 </script>
 
