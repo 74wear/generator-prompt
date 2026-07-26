@@ -20,10 +20,41 @@
             border-radius: 10px;
             box-shadow: 0 4px 12px rgba(0,0,0,0.1);
         }
-        h2 {
-            text-align: center;
-            color: #2c3e50;
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
             margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        h2 {
+            margin: 0;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+        .lang-switcher {
+            display: flex;
+            gap: 5px;
+            background: #eef2f5;
+            padding: 4px;
+            border-radius: 8px;
+        }
+        .lang-btn {
+            background: none;
+            border: none;
+            padding: 6px 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .lang-btn.active {
+            background-color: #3498db;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
         .form-group {
             margin-bottom: 15px;
@@ -108,66 +139,172 @@
 <body>
 
 <div class="container">
-    <h2>🎥 FLOW Generator Prompt Video AI</h2>
+    <div class="header-section">
+        <h2>🎥 FLOW Generator Prompt Video AI</h2>
+        <div class="lang-switcher">
+            <button class="lang-btn active" id="btn-id" onclick="setLanguage('id')">🇮🇩 ID</button>
+            <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        </div>
+    </div>
 
     <div class="form-group">
-        <label>Karakter Utama</label>
-        <input type="text" id="karakter" value="kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik">
+        <label data-i18n="lbl_karakter">Karakter Utama</label>
+        <input type="text" id="karakter">
     </div>
     <div class="form-group">
-        <label>Ciri Fisik</label>
-        <input type="text" id="ciriFisik" value="mata besar kuning-hijau, hidung merah muda, bantal kaki merah muda, dan ekor mengembang">
+        <label data-i18n="lbl_ciriFisik">Ciri Fisik</label>
+        <input type="text" id="ciriFisik">
     </div>
     <div class="form-group">
-        <label>Anatomi</label>
-        <input type="text" id="anatomi" value="ANTROPOMORFIK mutlak (berpostur manusia, berdiri tegak dengan 2 kaki)">
+        <label data-i18n="lbl_anatomi">Anatomi</label>
+        <input type="text" id="anatomi">
     </div>
     <div class="form-group">
-        <label>Pakaian</label>
-        <input type="text" id="pakaian" value="kemeja putih dan dasi merah">
+        <label data-i18n="lbl_pakaian">Pakaian</label>
+        <input type="text" id="pakaian">
     </div>
     
     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
     
     <div class="form-group">
-        <label>Alur Cerita (Sekuens Aksi Bersambung)</label>
-        <textarea id="alurCerita">Awalnya, si kucing duduk tegak di kursi kantor sambil mengetik cepat di laptop. Tiba-tiba, layar berubah menjadi biru akibat error. Menyadari hal itu, ia langsung mengangkat kedua tangannya memegang kepala dengan panik, lalu perlahan menenggelamkan wajahnya ke meja.</textarea>
+        <label data-i18n="lbl_alurCerita">Alur Cerita (Sekuens Aksi Bersambung)</label>
+        <textarea id="alurCerita"></textarea>
     </div>
     
     <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
     <div class="form-group">
-        <label>Latar Belakang</label>
-        <input type="text" id="latar" value="ruang kantor yang sibuk.">
+        <label data-i18n="lbl_latar">Latar Belakang</label>
+        <input type="text" id="latar">
     </div>
     <div class="form-group">
-        <label>Suasana / Pencahayaan</label>
-        <input type="text" id="suasana" value="cahaya lampu dan sore hari.">
+        <label data-i18n="lbl_suasana">Suasana / Pencahayaan</label>
+        <input type="text" id="suasana">
     </div>
     <div class="form-group">
-        <label>Pergerakan Kamera</label>
-        <input type="text" id="kamera" value="statik, awalnya diam lalu ikut bergerak perlahan mendekat.">
+        <label data-i18n="lbl_kamera">Pergerakan Kamera</label>
+        <input type="text" id="kamera">
     </div>
     <div class="form-group">
-        <label>Instruksi Mutlak (Penegasan Karakter)</label>
-        <input type="text" id="instruksi" value="Dunia ini eksklusif hanya dihuni oleh hewan antropomorfik. Semua karakter yang muncul di layar, termasuk figuran di latar belakang, wajib berupa hewan bipedal (berdiri tegak dengan dua kaki) bergaya karakter fiksi.">
+        <label data-i18n="lbl_instruksi">Instruksi Mutlak (Penegasan Karakter)</label>
+        <input type="text" id="instruksi">
     </div>
 
     <div class="button-group-vertical">
-        <button class="btn-generate" onclick="generatePrompt()">Generate Prompt 🪄</button>
-        <button class="btn-clear" onclick="clearValues()">Clear Value 🗑️</button>
+        <button class="btn-generate" onclick="generatePrompt()" data-i18n="btn_generate">Generate Prompt 🪄</button>
+        <button class="btn-clear" onclick="clearValues()" data-i18n="btn_clear">Clear Value 🗑️</button>
     </div>
 
     <div class="output-section">
-        <label>Hasil Prompt Final:</label>
+        <label data-i18n="lbl_output">Hasil Prompt Final:</label>
         <textarea id="output" readonly></textarea>
         <div class="button-group">
-            <button class="btn-copy" onclick="copyPrompt()">Copy ke Clipboard 📋</button>
+            <button class="btn-copy" onclick="copyPrompt()" data-i18n="btn_copy">Copy ke Clipboard 📋</button>
         </div>
     </div>
 </div>
 
 <script>
+    // Kamus Bahasa (Translations)
+    const translations = {
+        id: {
+            lbl_karakter: "Karakter Utama",
+            lbl_ciriFisik: "Ciri Fisik",
+            lbl_anatomi: "Anatomi",
+            lbl_pakaian: "Pakaian",
+            lbl_alurCerita: "Alur Cerita (Sekuens Aksi Bersambung)",
+            lbl_latar: "Latar Belakang",
+            lbl_suasana: "Suasana / Pencahayaan",
+            lbl_kamera: "Pergerakan Kamera",
+            lbl_instruksi: "Instruksi Mutlak (Penegasan Karakter)",
+            lbl_output: "Hasil Prompt Final:",
+            btn_generate: "Generate Prompt 🪄",
+            btn_clear: "Clear Value 🗑️",
+            btn_copy: "Copy ke Clipboard 📋",
+            
+            // Default Form Values
+            def_karakter: "kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik",
+            def_ciriFisik: "mata besar kuning-hijau, hidung merah muda, bantal kaki merah muda, dan ekor mengembang",
+            def_anatomi: "ANTROPOMORFIK mutlak (berpostur manusia, berdiri tegak dengan 2 kaki)",
+            def_pakaian: "kemeja putih dan dasi merah",
+            def_alurCerita: "Awalnya, si kucing duduk tegak di kursi kantor sambil mengetik cepat di laptop. Tiba-tiba, layar berubah menjadi biru akibat error. Menyadari hal itu, ia langsung mengangkat kedua tangannya memegang kepala dengan panik, lalu perlahan menenggelamkan wajahnya ke meja.",
+            def_latar: "ruang kantor yang sibuk.",
+            def_suasana: "cahaya lampu dan sore hari.",
+            def_kamera: "statik, awalnya diam lalu ikut bergerak perlahan mendekat.",
+            def_instruksi: "Dunia ini eksklusif hanya dihuni oleh hewan antropomorfik. Semua karakter yang muncul di layar, termasuk figuran di latar belakang, wajib berupa hewan bipedal (berdiri tegak dengan dua kaki) bergaya karakter fiksi.",
+
+            // Alerts
+            alert_empty: "Silakan klik 'Generate Prompt' terlebih dahulu sebelum menyalin.",
+            alert_success: "Prompt berhasil disalin! 🚀",
+            alert_fail: "Gagal menyalin teks: "
+        },
+        en: {
+            lbl_karakter: "Main Character",
+            lbl_ciriFisik: "Physical Features",
+            lbl_anatomi: "Anatomy",
+            lbl_pakaian: "Clothing / Outfit",
+            lbl_alurCerita: "Storyline (Continuous Action Sequence)",
+            lbl_latar: "Background / Setting",
+            lbl_suasana: "Atmosphere / Lighting",
+            lbl_kamera: "Camera Movement",
+            lbl_instruksi: "Absolute Instruction (Character Enforcement)",
+            lbl_output: "Final Prompt Result:",
+            btn_generate: "Generate Prompt 🪄",
+            btn_clear: "Clear Value 🗑️",
+            btn_copy: "Copy to Clipboard 📋",
+            
+            // Default Form Values
+            def_karakter: "fluffy Persian cat with very thick, peach-cream colored fur",
+            def_ciriFisik: "big yellow-green eyes, pink nose, pink paw pads, and a fluffy tail",
+            def_anatomi: "strictly ANTHROPOMORPHIC (human posture, standing upright on 2 legs)",
+            def_pakaian: "white shirt and a red tie",
+            def_alurCerita: "Initially, the cat sits upright in an office chair typing rapidly on a laptop. Suddenly, the screen turns blue due to an error. Realizing this, it immediately raises both hands to hold its head in panic, then slowly buries its face into the desk.",
+            def_latar: "a busy office space.",
+            def_suasana: "indoor office lighting, late afternoon atmosphere.",
+            def_kamera: "static initially, then slowly zooms in.",
+            def_instruksi: "This world is exclusively inhabited by anthropomorphic animals. All characters appearing on screen, including background extras, must be bipedal animals (standing on two legs) in a fictional character style.",
+
+            // Alerts
+            alert_empty: "Please click 'Generate Prompt' before copying.",
+            alert_success: "Prompt successfully copied! 🚀",
+            alert_fail: "Failed to copy text: "
+        }
+    };
+
+    let currentLang = localStorage.getItem('app_lang') || 'id';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('app_lang', lang);
+
+        // Update Tombol Aktif
+        document.getElementById('btn-id').classList.toggle('active', lang === 'id');
+        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+        document.documentElement.lang = lang;
+
+        // Update Label UI & Tombol
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (translations[lang][key]) {
+                el.textContent = translations[lang][key];
+            }
+        });
+
+        // Set Default Value pada Form
+        document.getElementById('karakter').value = translations[lang].def_karakter;
+        document.getElementById('ciriFisik').value = translations[lang].def_ciriFisik;
+        document.getElementById('anatomi').value = translations[lang].def_anatomi;
+        document.getElementById('pakaian').value = translations[lang].def_pakaian;
+        document.getElementById('alurCerita').value = translations[lang].def_alurCerita;
+        document.getElementById('latar').value = translations[lang].def_latar;
+        document.getElementById('suasana').value = translations[lang].def_suasana;
+        document.getElementById('kamera').value = translations[lang].def_kamera;
+        document.getElementById('instruksi').value = translations[lang].def_instruksi;
+
+        // Regenerate prompt sesuai bahasa yang dipilih
+        generatePrompt();
+    }
+
     function generatePrompt() {
         const karakter = document.getElementById('karakter').value;
         const ciriFisik = document.getElementById('ciriFisik').value;
@@ -179,7 +316,10 @@
         const kamera = document.getElementById('kamera').value;
         const instruksi = document.getElementById('instruksi').value;
 
-        const hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${karakter}. Ia memiliki ${ciriFisik}.
+        let hasilPrompt = "";
+
+        if (currentLang === 'id') {
+            hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${karakter}. Ia memiliki ${ciriFisik}.
 
 Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${anatomi}. Karakter ini mengenakan ${pakaian}.
 
@@ -191,6 +331,20 @@ Suasana: ${suasana}
 Pergerakan Kamera: ${kamera}
 
 (Instruksi Mutlak: ${instruksi}).`;
+        } else {
+            hasilPrompt = `Use the character from the attached reference image as the main subject. Specifically, this character is a ${karakter}. It has ${ciriFisik}.
+
+Retain its original face and markings, but change its anatomy to ${anatomi}. The character is wearing ${pakaian}.
+
+[Storyline]
+${alurCerita}
+
+Background: ${latar}
+Atmosphere: ${suasana}
+Camera Movement: ${kamera}
+
+(Absolute Instruction: ${instruksi}).`;
+        }
 
         document.getElementById('output').value = hasilPrompt;
     }
@@ -208,7 +362,7 @@ Pergerakan Kamera: ${kamera}
         const outputTextarea = document.getElementById('output');
         
         if (outputTextarea.value === "") {
-            alert("Silakan klik 'Generate Prompt' terlebih dahulu sebelum menyalin.");
+            alert(translations[currentLang].alert_empty);
             return;
         }
 
@@ -216,13 +370,14 @@ Pergerakan Kamera: ${kamera}
         outputTextarea.setSelectionRange(0, 99999); 
 
         navigator.clipboard.writeText(outputTextarea.value).then(() => {
-            alert("Prompt berhasil disalin! 🚀");
+            alert(translations[currentLang].alert_success);
         }).catch(err => {
-            alert("Gagal menyalin teks: ", err);
+            alert(translations[currentLang].alert_fail + err);
         });
     }
 
-    window.onload = generatePrompt;
+    // Inisialisasi bahasa saat pertama dibuka
+    window.onload = () => setLanguage(currentLang);
 </script>
 
 </body>
