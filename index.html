@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FLOW Prompt &amp; Costume Studio — Miki v3</title>
+    <title>FLOW Prompt &amp; Costume Studio — Miki v3.1</title>
     <style>
         :root {
             --primary: #2563eb;
@@ -240,6 +240,44 @@
             border-color: var(--primary);
             outline: none;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+        }
+
+        select:disabled, input:disabled {
+            background-color: #f1f5f9;
+            color: #94a3b8;
+            border-color: #e2e8f0;
+            cursor: not-allowed;
+        }
+
+        .chip.solo-active {
+            background: #fee2e2;
+            color: #b91c1c;
+            box-shadow: inset 0 0 0 1.5px #ef4444;
+        }
+
+        .label-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-clear-field {
+            background: #f1f5f9;
+            color: #64748b;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 1px 7px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            line-height: 1.5;
+            transition: all 0.15s;
+        }
+
+        .btn-clear-field:hover {
+            background: #fee2e2;
+            color: #dc2626;
+            border-color: #fca5a5;
         }
 
         textarea { resize: vertical; }
@@ -614,10 +652,11 @@
     <!-- HEADER -->
     <div class="header-section">
         <div class="title-wrap">
-            <h1>🐱 Miki Studio — FLOW Prompt &amp; Kostum <span class="version-pill">v3</span></h1>
+            <h1>🐱 Miki Studio — FLOW Prompt &amp; Kostum <span class="version-pill">v3.1</span></h1>
             <p data-i18n="subtitle">Alur 2 Langkah Anti-Glitch: Buat Foto Kostum Miki 9:16 → Video Utuh 10 Detik (3 Ketukan Komedi)</p>
         </div>
         <div class="header-actions">
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllEpisodeFields()" data-i18n="btn_clear_all" title="Kosongkan semua isian yang berganti tiap episode (Identitas & Foto Miki tetap aman)">🧹 Bersihkan Episode Baru</button>
             <button type="button" class="btn btn-outline btn-sm" onclick="loadComedyPresetMenu()">🎭 Contoh Skenario Lucu</button>
             <div class="lang-switcher">
                 <button type="button" class="lang-btn active" id="ui-id" onclick="setUILang('id')">🇮🇩 ID</button>
@@ -678,7 +717,10 @@
         <div class="section-box">
             <div class="section-title purple">
                 <span>1A. Foto Referensi Asli Miki &amp; Pilihan Kostum Laki-Laki</span>
-                <button type="button" class="btn btn-outline btn-sm" onclick="resetMikiIdentity()">↺ Reset Identitas Miki</button>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearStep1Dynamic()" data-i18n="btn_clear_s1">🧹 Kosongkan Kostum &amp; Latar</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetMikiIdentity()">↺ Reset Identitas Miki</button>
+                </div>
             </div>
 
             <div class="studio-split">
@@ -712,7 +754,10 @@
                     <div class="form-group">
                         <label>
                             <span>Baju / Kostum Miki yang Diinginkan</span>
-                            <span class="hint">Klik preset cowok di bawah atau ketik bebas</span>
+                            <span class="label-right">
+                                <span class="hint">Klik preset cowok atau ketik bebas</span>
+                                <button type="button" class="btn-clear-field" onclick="clearField('outfitInput')" title="Kosongkan kolom kostum">✕</button>
+                            </span>
                         </label>
                         <input type="text" id="outfitInput" placeholder="Contoh: seragam kurir rompi oranye, kaos polo hitam, topi baseball terbalik">
                         <div class="chip-row">
@@ -731,7 +776,10 @@
                         <div class="form-group">
                             <label>
                                 <span>Properti Awal (Maks. 1–2 Benda Padat)</span>
-                                <span class="hint">Hindari cairan/tumpukan banyak</span>
+                                <span class="label-right">
+                                    <span class="hint">Hindari cairan</span>
+                                    <button type="button" class="btn-clear-field" onclick="clearField('propInput')" title="Kosongkan kolom properti">✕</button>
+                                </span>
                             </label>
                             <input type="text" id="propInput" placeholder="Contoh: 1 kotak paket kardus besar">
                         </div>
@@ -747,11 +795,17 @@
 
                     <div class="grid-2">
                         <div class="form-group">
-                            <label>Lokasi Awal Adegan</label>
+                            <label>
+                                <span>Lokasi Awal Adegan</span>
+                                <button type="button" class="btn-clear-field" onclick="clearField('locationInput')" title="Kosongkan kolom lokasi">✕</button>
+                            </label>
                             <input type="text" id="locationInput" placeholder="Contoh: teras depan rumah minimalis dengan pintu kayu">
                         </div>
                         <div class="form-group">
-                            <label>Pencahayaan &amp; Waktu</label>
+                            <label>
+                                <span>Pencahayaan &amp; Waktu</span>
+                                <button type="button" class="btn-clear-field" onclick="clearField('lightingInput')" title="Kosongkan kolom pencahayaan">✕</button>
+                            </label>
                             <input type="text" id="lightingInput" placeholder="Contoh: cahaya matahari pagi cerah alami">
                             <div class="chip-row">
                                 <button type="button" class="chip" onclick="setLighting('cahaya matahari pagi yang cerah dan hangat')">☀️ Pagi</button>
@@ -762,7 +816,10 @@
                     </div>
 
                     <div class="form-group">
-                        <label>Pose Awal di Start Frame (Posisi Detik ke-0)</label>
+                        <label>
+                            <span>Pose Awal di Start Frame (Posisi Detik ke-0)</span>
+                            <button type="button" class="btn-clear-field" onclick="clearField('startPoseInput')" title="Kosongkan kolom pose awal">✕</button>
+                        </label>
                         <input type="text" id="startPoseInput" placeholder="Contoh: berdiri tegak pede di atas 2 kaki belakang menghadap depan agak miring, mulut tertutup tersenyum nakal">
                     </div>
                 </div>
@@ -856,27 +913,32 @@
                 <div class="form-group">
                     <label>
                         <span>Karakter Hewan Bipedal Pendamping (Opsional)</span>
-                        <span class="hint">Dunia binatang bipedal</span>
+                        <span class="label-right">
+                            <span class="hint">Kosong = Solo Miki</span>
+                            <button type="button" class="btn-clear-field" onclick="setCoStar('')" title="Kosongkan (Solo Miki)">✕</button>
+                        </span>
                     </label>
                     <input type="text" id="coStarInput" placeholder="Kosong = solo Miki. Contoh: anjing bulldog besar berkaos singlet galak">
                     <div class="chip-row">
                         <button type="button" class="chip" onclick="setCoStar('anjing bulldog besar bipedal memakai kaos singlet putih yang terlihat galak')">🐶 Bulldog Galak</button>
                         <button type="button" class="chip" onclick="setCoStar('tikus kecil bipedal memakai jas rapi dan kacamata')">🐭 Tikus Berjas</button>
-                        <button type="button" class="chip" onclick="setCoStar('burung gagak tengil bipedal memakai jaket kulit hitam')">🐦‍⬛ Gagak Jaket</button>
+                        <button type="button" class="chip" onclick="setCoStar('burung gagak tengil bipedal memakai jaket kulit hitam')">🦅 Gagak Jaket</button>
                         <button type="button" class="chip" onclick="setCoStar('beruang coklat ramah bipedal memakai celemek pemilik toko')">🐻 Beruang Bos</button>
-                        <button type="button" class="chip" onclick="setCoStar('')">❌ Solo Miki</button>
+                        <button type="button" class="chip" id="chipSoloMiki" onclick="setCoStar('')">❌ Solo Miki</button>
                     </div>
                 </div>
                 <div class="form-group">
                     <label>
                         <span>Posisi Hewan Pendamping (Anti-Kloning &amp; Anti-Tembus)</span>
+                        <button type="button" class="btn-clear-field" id="btnClearCoStarPos" onclick="clearCoStarPosition()" title="Kosongkan posisi">✕</button>
                     </label>
                     <select id="coStarPosition">
+                        <option value="">— Kosong / Tidak Ada (Solo Miki) —</option>
                         <option value="door_side">Muncul dari pintu/sisi samping lalu berhenti (TIDAK melintas di belakang Miki)</option>
                         <option value="side_by_side">Berdiri bersebelahan kiri–kanan dengan Miki tanpa saling menutupi</option>
                         <option value="seated_bg">Duduk santai di sisi latar belakang dengan jarak aman (bokeh lembut)</option>
                     </select>
-                    <p class="hint" style="margin:5px 0 0 0;">🛡️ Mencegah glitch tikus membelah diri jadi 2 atau gagak tembus lengan Miki.</p>
+                    <p class="hint" id="coStarHint" style="margin:5px 0 0 0;">🛡️ Mencegah glitch tikus membelah diri jadi 2 atau gagak tembus lengan Miki.</p>
                 </div>
             </div>
         </div>
@@ -895,7 +957,10 @@
             <div class="beat-card">
                 <label>
                     <span>⏱️ Ketukan 1 (0–3 dtk • Setup Pede)</span>
-                    <span class="hint">Miki bergaya sok keren/percaya diri</span>
+                    <span class="label-right">
+                        <span class="hint">Miki bergaya sok keren/percaya diri</span>
+                        <button type="button" class="btn-clear-field" onclick="clearField('beat1')" title="Kosongkan Ketukan 1">✕</button>
+                    </span>
                 </label>
                 <textarea id="beat1" placeholder="Contoh: Miki berjalan tegak penuh percaya diri dengan 2 kaki belakang membawa 1 kotak paket kardus besar menuju pintu depan, mulut tertutup dengan ekspresi bangga."></textarea>
             </div>
@@ -903,7 +968,10 @@
             <div class="beat-card b2">
                 <label>
                     <span>⏱️ Ketukan 2 (3–7 dtk • Kekonyolan / Insiden Fisik)</span>
-                    <span class="hint">1 kejadian lucu yang jelas, hindari cairan tumpah</span>
+                    <span class="label-right">
+                        <span class="hint">1 kejadian lucu, hindari cairan tumpah</span>
+                        <button type="button" class="btn-clear-field" onclick="clearField('beat2')" title="Kosongkan Ketukan 2">✕</button>
+                    </span>
                 </label>
                 <textarea id="beat2" placeholder="Contoh: Tiba-tiba pintu terbuka dan bulldog besar bipedal muncul di ambang pintu sambil menggonggong keras. Miki langsung melonjak kaget sambil melempar kotak paket ke atas lalu menangkapnya kembali dengan panik dan lucu."></textarea>
             </div>
@@ -911,7 +979,10 @@
             <div class="beat-card b3">
                 <label>
                     <span>⏱️ Ketukan 3 (7–10 dtk • Punchline Lucu)</span>
-                    <span class="hint">Miki sok jaim lalu kena kejutan kecil + ekspresi pasrah</span>
+                    <span class="label-right">
+                        <span class="hint">Miki sok jaim lalu kena punchline</span>
+                        <button type="button" class="btn-clear-field" onclick="clearField('beat3')" title="Kosongkan Ketukan 3">✕</button>
+                    </span>
                 </label>
                 <textarea id="beat3" placeholder="Contoh: Miki meletakkan kotak dengan rapi dan memasang wajah sok tenang, tapi tiba-tiba topinya melorot menutupi matanya sendiri sehingga ia berdiri mematung pasrah sambil menepuk dahinya dengan cakar berbulu."></textarea>
             </div>
@@ -935,7 +1006,10 @@
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>Detail Efek Suara Khusus Adegan (Opsional)</label>
+                    <label>
+                        <span>Detail Efek Suara Khusus Adegan (Opsional)</span>
+                        <button type="button" class="btn-clear-field" onclick="clearField('audioDetail')" title="Kosongkan detail audio">✕</button>
+                    </label>
                     <input type="text" id="audioDetail" placeholder="Contoh: gonggongan bulldog berat, bunyi boing kartun, suara kardus mendarat">
                 </div>
             </div>
@@ -971,7 +1045,7 @@
         <!-- TOMBOL GENERATE VIDEO PROMPT -->
         <div class="action-row">
             <button type="button" class="btn btn-primary" id="btnGenVideo" data-i18n="btn_gen_vid" onclick="generateVideoPrompt()">✨ Generate Prompt Video 10 Detik</button>
-            <button type="button" class="btn btn-danger" onclick="clearVideoBeats()">🗑️ Kosongkan 3 Ketukan</button>
+            <button type="button" class="btn btn-danger" onclick="clearStep2Dynamic()" data-i18n="btn_clear_s2">🧹 Bersihkan Adegan &amp; Pendamping</button>
         </div>
 
         <!-- OUTPUT PROMPT VIDEO -->
@@ -1104,7 +1178,10 @@
             btn_gen_img: "🎨 Generate Gambar Miki Sekarang (9:16)",
             btn_prompt_only: "📝 Buat Prompt Gambar Saja (Untuk Flow Image)",
             btn_next_step2: "Lanjut ke Langkah 2 (Video 10 dtk) →",
-            btn_gen_vid: "✨ Generate Prompt Video 10 Detik"
+            btn_gen_vid: "✨ Generate Prompt Video 10 Detik",
+            btn_clear_all: "🧹 Bersihkan Episode Baru",
+            btn_clear_s1: "🧹 Kosongkan Kostum & Latar",
+            btn_clear_s2: "🧹 Bersihkan Adegan & Pendamping"
         },
         en: {
             subtitle: "2-Step Anti-Glitch Workflow: Create 9:16 Costumed Miki Still → Full 10s Comedy Video (3 Beats)",
@@ -1115,7 +1192,10 @@
             btn_gen_img: "🎨 Generate Miki Image Now (9:16)",
             btn_prompt_only: "📝 Build Image Prompt Only (For Flow Image)",
             btn_next_step2: "Continue to Step 2 (10s Video) →",
-            btn_gen_vid: "✨ Generate 10s Video Prompt"
+            btn_gen_vid: "✨ Generate 10s Video Prompt",
+            btn_clear_all: "🧹 Clear New Episode",
+            btn_clear_s1: "🧹 Clear Outfit & Setting",
+            btn_clear_s2: "🧹 Clear Scene & Co-Star"
         }
     };
 
@@ -1261,9 +1341,91 @@
         saveAllState();
     }
 
+    function syncCoStarState() {
+        const coStarVal = document.getElementById("coStarInput").value.trim();
+        const posEl = document.getElementById("coStarPosition");
+        const hintEl = document.getElementById("coStarHint");
+        const soloChip = document.getElementById("chipSoloMiki");
+        const clearPosBtn = document.getElementById("btnClearCoStarPos");
+
+        if (!coStarVal) {
+            posEl.value = "";
+            posEl.disabled = true;
+            if (soloChip) soloChip.classList.add("solo-active");
+            if (clearPosBtn) clearPosBtn.style.visibility = "hidden";
+            if (hintEl) hintEl.textContent = "🐱 Mode Solo Miki aktif — posisi karakter pendamping otomatis dikosongkan.";
+        } else {
+            posEl.disabled = false;
+            if (!posEl.value) posEl.value = "side_by_side";
+            if (soloChip) soloChip.classList.remove("solo-active");
+            if (clearPosBtn) clearPosBtn.style.visibility = "visible";
+            if (hintEl) hintEl.textContent = "🛡️ Mencegah glitch tikus membelah diri jadi 2 atau gagak tembus lengan Miki.";
+        }
+    }
+
     function setCoStar(text) {
         document.getElementById("coStarInput").value = text;
+        if (!text.trim()) {
+            document.getElementById("coStarPosition").value = "";
+        } else if (!document.getElementById("coStarPosition").value) {
+            document.getElementById("coStarPosition").value = "side_by_side";
+        }
+        syncCoStarState();
         saveAllState();
+        if (!text.trim()) showToast("Mode Solo Miki aktif — karakter & posisi pendamping dikosongkan! 🐱");
+    }
+
+    function clearCoStarPosition() {
+        document.getElementById("coStarPosition").value = "";
+        saveAllState();
+        showToast("Posisi karakter pendamping dikosongkan.");
+    }
+
+    function clearField(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.value = "";
+        if (id === "coStarInput") {
+            document.getElementById("coStarPosition").value = "";
+            syncCoStarState();
+        }
+        saveAllState();
+        updateSyncBanner();
+        el.focus();
+    }
+
+    function clearStep1Dynamic() {
+        ["outfitInput", "propInput", "locationInput", "lightingInput", "startPoseInput", "imagePromptOutput"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+        });
+        saveAllState();
+        updateSyncBanner();
+        showToast("Isian kostum, properti & latar dikosongkan (Foto & Identitas Miki tetap aman). 🧹");
+    }
+
+    function clearStep2Dynamic() {
+        ["coStarInput", "coStarPosition", "beat1", "beat2", "beat3", "audioDetail", "videoPromptOutput"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+        });
+        syncCoStarState();
+        saveAllState();
+        updateVideoBadge("");
+        showToast("Adegan 3 ketukan & karakter pendamping dibersihkan (Solo Miki). 🧹");
+    }
+
+    function clearAllEpisodeFields() {
+        ["outfitInput", "propInput", "locationInput", "lightingInput", "startPoseInput", "imagePromptOutput",
+         "coStarInput", "coStarPosition", "beat1", "beat2", "beat3", "audioDetail", "videoPromptOutput"].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = "";
+        });
+        syncCoStarState();
+        saveAllState();
+        updateSyncBanner();
+        updateVideoBadge("");
+        showToast("Semua isian yang berganti dibersihkan! Foto, Identitas Miki & API Key tetap aman. ✨");
     }
 
     function applyAudioPreset() {
@@ -1285,6 +1447,7 @@
         document.getElementById("beat3").value = tpl.beat3;
         document.getElementById("audioPreset").value = tpl.audioPreset;
         document.getElementById("audioDetail").value = tpl.audioDetail;
+        syncCoStarState();
         saveAllState();
         updateSyncBanner();
         showToast("Skenario komedi lengkap (Kostum + 3 Ketukan) dimuat! 🎭");
@@ -1624,9 +1787,10 @@
                 opening = `${styleStr} 10-second slapstick comedy video starring Miki from the reference image (${t.identity}), keeping natural fluffy fur and the brown collar with gold "MIKI" tag without extra clothing.`;
             }
 
+            const posDescEN = coPosKey && COSTAR_POS_EN[coPosKey] ? ` (${COSTAR_POS_EN[coPosKey]})` : "";
             const worldClause = t.coStar
-                ? `Set in a lively bipedal animal world inside ${t.location || "a clean sunlit scene"}, featuring ${t.coStar} (${COSTAR_POS_EN[coPosKey]}).`
-                : `Set in ${t.location || "a clean sunlit bipedal animal world"} with soft background bokeh.`;
+                ? `Set in a lively bipedal animal world inside ${t.location || "a clean sunlit scene"}, featuring ${t.coStar}${posDescEN}.`
+                : `Set in ${t.location || "a clean sunlit scene"} focusing solely on Miki with soft background bokeh and no other characters.`;
 
             const propLock = t.prop
                 ? `Maintain exact object permanence for ${t.prop} (never duplicating, floating, or vanishing).`
@@ -1652,7 +1816,7 @@
 
             const audioParts = [AUDIO_PRESET_MAP[audioKey]];
             if (t.audioDetail) audioParts.push(t.audioDetail);
-            if (gMaleAudio) audioParts.push("deep playful male cat reactions only, strictly no human voices and no female gasps or sighs");
+            if (gMaleAudio) audioParts.push("strictly instrumental comedy music and crisp non-vocal cartoon sound effects only, deep playful male cat purrs or short meows only, zero human speech or vocalizations");
             const soundStr = `Sound: ${audioParts.filter(Boolean).join(", ")}.`;
 
             finalPrompt = [opening, worldClause, beatsBlock, propLock, guardStr, camStr, frameStr, lightStr, soundStr]
@@ -1662,8 +1826,8 @@
                 ? `Video komedi slapstick 10 detik fotorealistis yang bergerak mulus melanjutkan Start Frame. Pertahankan 100% wajah Miki (kucing Persia jantan krem aprikot), kalung, proporsi, dan kostum lengkapnya (${t.outfit || "sesuai Start Frame"}) tanpa pernah hilang atau kembali polos.`
                 : `Video komedi slapstick 10 detik fotorealistis dibintangi ${t.identity}${t.outfit ? ` mengenakan ${t.outfit} secara konsisten tanpa hilang` : ""}.`;
             const worldID = t.coStar
-                ? `Berlatar dunia binatang bipedal di ${t.location}, bersama ${t.coStar} yang berada di posisi aman tanpa melintas di belakang punggung Miki.`
-                : `Berlatar di ${t.location} dengan blur latar lembut.`;
+                ? `Berlatar dunia binatang bipedal di ${t.location}, bersama ${t.coStar}${coPosKey ? " yang berada di posisi aman tanpa melintas di belakang punggung Miki" : ""}.`
+                : `Berlatar di ${t.location}, fokus solo pada Miki dengan blur latar lembut tanpa karakter pendamping.`;
             const beatsID = [
                 t.beat1 ? `0-3 dtk: ${t.beat1}.` : "",
                 t.beat2 ? `3-7 dtk: ${t.beat2}.` : "",
@@ -1685,7 +1849,10 @@
     function updateVideoBadge(text) {
         const words = text.trim() ? text.trim().split(/\s+/).length : 0;
         const b = document.getElementById("videoQualityBadge");
-        if (words >= 80 && words <= 230) {
+        if (words === 0) {
+            b.textContent = "Siap Generate";
+            b.className = "badge";
+        } else if (words >= 80 && words <= 230) {
             b.textContent = `✅ Ideal untuk Klip 10 Detik (${words} kata)`;
             b.className = "badge";
         } else if (words > 230) {
@@ -1783,12 +1950,21 @@
         renderRefPreview();
         renderCostumeGallery();
         renderHistory();
+        syncCoStarState();
         updateSyncBanner();
 
         FORM_IDS.forEach(id => {
             const el = document.getElementById(id);
-            el.addEventListener("input", () => { saveAllState(); updateSyncBanner(); });
-            el.addEventListener("change", () => { saveAllState(); updateSyncBanner(); });
+            el.addEventListener("input", () => {
+                if (id === "coStarInput") syncCoStarState();
+                saveAllState();
+                updateSyncBanner();
+            });
+            el.addEventListener("change", () => {
+                if (id === "coStarInput") syncCoStarState();
+                saveAllState();
+                updateSyncBanner();
+            });
         });
         CHECK_IDS.forEach(id => {
             document.getElementById(id).addEventListener("change", saveAllState);
