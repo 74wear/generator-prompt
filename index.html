@@ -3,140 +3,470 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generator Prompt Video AI</title>
+    <title>FLOW Generator Prompt Video AI — v2</title>
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #16a34a;
+            --success-hover: #15803d;
+            --danger: #dc2626;
+            --danger-hover: #b91c1c;
+            --warning-bg: #fffbeb;
+            --warning-border: #f59e0b;
+            --warning-text: #92400e;
+            --bg: #f1f5f9;
+            --card: #ffffff;
+            --border: #cbd5e1;
+            --text: #1e293b;
+            --muted: #64748b;
+            --soft-bg: #f8fafc;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f0f2f5;
-            color: #333;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 16px;
+            line-height: 1.5;
         }
+
         .container {
-            max-width: 800px;
+            max-width: 860px;
             margin: 0 auto;
-            background-color: #ffffff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            background-color: var(--card);
+            padding: 24px;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
         }
+
         .header-section {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 14px;
         }
-        h2 {
+
+        .title-wrap h1 {
             margin: 0;
-            color: #2c3e50;
-            font-size: 24px;
+            color: #0f172a;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
+
+        .title-wrap p {
+            margin: 3px 0 0 0;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .controls-top {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
         .lang-switcher {
             display: flex;
-            gap: 5px;
-            background: #eef2f5;
+            gap: 4px;
+            background: #e2e8f0;
             padding: 4px;
             border-radius: 8px;
         }
+
         .lang-btn {
             background: none;
             border: none;
             padding: 6px 12px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 600;
-            color: #555;
+            color: #475569;
             border-radius: 6px;
             cursor: pointer;
             transition: all 0.2s;
         }
+
         .lang-btn.active {
-            background-color: #3498db;
+            background-color: var(--primary);
             color: white;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(37, 99, 235, 0.25);
         }
-        .form-group {
-            margin-bottom: 15px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #34495e;
-        }
-        input[type="text"], textarea {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            box-sizing: border-box;
-            font-size: 14px;
-        }
-        input[type="text"]:focus, textarea:focus {
-            border-color: #3498db;
-            outline: none;
-            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
-        }
-        .button-group-vertical {
-            display: flex;
-            flex-direction: column;
+
+        /* Mode Selector Cards */
+        .mode-bar {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
             gap: 10px;
-            margin-top: 20px;
+            margin-bottom: 16px;
         }
-        .button-group {
+
+        .mode-card {
+            border: 2px solid #e2e8f0;
+            background: var(--soft-bg);
+            border-radius: 10px;
+            padding: 10px 12px;
+            cursor: pointer;
+            text-align: left;
+            transition: all 0.2s;
+            color: var(--text);
+        }
+
+        .mode-card:hover {
+            border-color: #93c5fd;
+        }
+
+        .mode-card.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+        }
+
+        .mode-card .mode-title {
+            font-weight: 700;
+            font-size: 13.5px;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .mode-card .mode-desc {
+            font-size: 11.5px;
+            color: var(--muted);
+            display: block;
+            line-height: 1.35;
+        }
+
+        .section-box {
+            background: var(--soft-bg);
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin: 0 0 12px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 13.5px;
+            margin-bottom: 5px;
+            color: #334155;
+            gap: 6px;
+        }
+
+        .hint {
+            font-size: 11.5px;
+            font-weight: 400;
+            color: var(--muted);
+        }
+
+        input[type="text"], textarea, select {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: 7px;
+            font-size: 14px;
+            font-family: inherit;
+            background: #fff;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        textarea#aksiUtama {
+            min-height: 82px;
+            resize: vertical;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .chip {
+            background: #e2e8f0;
+            color: #334155;
+            border: none;
+            border-radius: 999px;
+            padding: 4px 10px;
+            font-size: 11.5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .chip:hover {
+            background: #cbd5e1;
+        }
+
+        .alert-tip {
+            background: var(--warning-bg);
+            border-left: 4px solid var(--warning-border);
+            color: var(--warning-text);
+            padding: 9px 12px;
+            border-radius: 6px;
+            font-size: 12.5px;
+            margin-top: 8px;
+            display: none;
+        }
+
+        .alert-tip.show {
+            display: block;
+        }
+
+        .toggle-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .checkbox-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .checkbox-label input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        /* Action Buttons */
+        .action-bar {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14.5px;
+            font-weight: 700;
+            cursor: pointer;
+            color: white;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-primary { background-color: var(--primary); }
+        .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover:not(:disabled) { background-color: var(--success-hover); }
+
+        .btn-danger { background-color: var(--danger); }
+        .btn-danger:hover:not(:disabled) { background-color: var(--danger-hover); }
+
+        .btn-secondary {
+            background-color: #475569;
+            color: white;
+        }
+        .btn-secondary:hover:not(:disabled) { background-color: #334155; }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12px;
+            border-radius: 6px;
+        }
+
+        /* Output Section */
+        .output-section {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 2px dashed #cbd5e1;
+        }
+
+        .output-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .badge {
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .badge.warn {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        textarea#output {
+            min-height: 170px;
+            background-color: #f8fafc;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+        }
+
+        .output-actions {
             display: flex;
             gap: 10px;
             margin-top: 10px;
+            flex-wrap: wrap;
         }
-        button {
-            padding: 12px 20px;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            color: white;
-            transition: background-color 0.3s;
+
+        .output-actions .btn {
+            flex: 1;
+            min-width: 150px;
         }
-        button:disabled {
-            background-color: #95a5a6 !important;
-            cursor: not-allowed;
+
+        /* Storyboard 3 Klip (15 Detik) */
+        .storyboard-section {
+            margin-top: 22px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 16px;
         }
-        .btn-generate {
-            background-color: #3498db;
-            width: 100%;
+
+        .slot-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
         }
-        .btn-generate:hover:not(:disabled) {
-            background-color: #2980b9;
+
+        .slot-card {
+            background: white;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
         }
-        .btn-clear {
-            background-color: #e74c3c;
-            width: 100%;
+
+        .slot-card h4 {
+            margin: 0;
+            font-size: 13px;
+            color: #0f172a;
         }
-        .btn-clear:hover {
-            background-color: #c0392b;
+
+        .slot-preview {
+            font-size: 12px;
+            color: var(--muted);
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 6px;
+            min-height: 75px;
+            max-height: 110px;
+            overflow-y: auto;
+            white-space: pre-wrap;
         }
-        .btn-copy {
-            background-color: #2ecc71;
+
+        .slot-btns {
+            display: flex;
+            gap: 6px;
+        }
+
+        .slot-btns button {
             flex: 1;
         }
-        .btn-copy:hover {
-            background-color: #27ae60;
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            background: #0f172a;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.22);
+            opacity: 0;
+            transform: translateY(15px);
+            pointer-events: none;
+            transition: all 0.25s ease;
+            z-index: 999;
         }
-        .output-section {
-            margin-top: 30px;
-            padding-top: 20px;
-            border-top: 2px dashed #bdc3c7;
+
+        .toast.show {
+            opacity: 1;
+            transform: translateY(0);
         }
-        textarea#output {
-            height: 350px;
-            background-color: #f8f9f9;
-            resize: vertical;
-        }
-        textarea#alurCerita {
-            height: 100px;
-            resize: vertical;
+
+        @media (max-width: 680px) {
+            body { padding: 10px; }
+            .container { padding: 16px; }
+            .mode-bar, .grid-2, .action-bar, .slot-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -144,286 +474,767 @@
 
 <div class="container">
     <div class="header-section">
-        <h2>🎥 FLOW Generator Prompt Video AI</h2>
-        <div class="lang-switcher">
-            <button class="lang-btn active" id="btn-id" onclick="setLanguage('id')">🇮🇩 ID</button>
-            <button class="lang-btn" id="btn-en" onclick="setLanguage('en')">🇬🇧 EN</button>
+        <div class="title-wrap">
+            <h1>🎥 FLOW Prompt Studio <span style="font-size:12px; background:#dbeafe; color:#1d4ed8; padding:2px 8px; border-radius:999px;">v2</span></h1>
+            <p data-i18n="subtitle">Anti ekor/baju/properti hilang • Dioptimalkan untuk Google Flow (Ingredients, Frames &amp; Reels 9:16)</p>
+        </div>
+        <div class="controls-top">
+            <div class="lang-switcher" title="Bahasa Tampilan UI">
+                <button class="lang-btn active" id="ui-id" onclick="setUILang('id')">🇮🇩 UI ID</button>
+                <button class="lang-btn" id="ui-en" onclick="setUILang('en')">🇬🇧 UI EN</button>
+            </div>
         </div>
     </div>
 
-    <div class="form-group">
-        <label data-i18n="lbl_karakter">Karakter Utama</label>
-        <input type="text" id="karakter">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_ciriFisik">Ciri Fisik</label>
-        <input type="text" id="ciriFisik">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_anatomi">Anatomi</label>
-        <input type="text" id="anatomi">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_pakaian">Pakaian</label>
-        <input type="text" id="pakaian">
-    </div>
-    
-    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-    
-    <div class="form-group">
-        <label data-i18n="lbl_alurCerita">Alur Cerita (Sekuens Aksi Bersambung)</label>
-        <textarea id="alurCerita"></textarea>
-    </div>
-    
-    <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
-
-    <div class="form-group">
-        <label data-i18n="lbl_latar">Latar Belakang</label>
-        <input type="text" id="latar">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_suasana">Suasana / Pencahayaan</label>
-        <input type="text" id="suasana">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_kamera">Pergerakan Kamera</label>
-        <input type="text" id="kamera">
-    </div>
-    <div class="form-group">
-        <label data-i18n="lbl_instruksi">Instruksi Mutlak (Penegasan Karakter)</label>
-        <input type="text" id="instruksi">
+    <!-- 1. PILIH MODE GOOGLE FLOW -->
+    <div class="mode-bar">
+        <button type="button" class="mode-card active" id="mode-ingredients" onclick="setFlowMode('ingredients')">
+            <span class="mode-title" data-i18n="m_ing_t">🧩 Video: Ingredients</span>
+            <span class="mode-desc" data-i18n="m_ing_d">Konsisten pakai foto referensi Miki di berbagai cerita &amp; lokasi.</span>
+        </button>
+        <button type="button" class="mode-card" id="mode-frames" onclick="setFlowMode('frames')">
+            <span class="mode-title" data-i18n="m_frm_t">🎞️ Video: Frames</span>
+            <span class="mode-desc" data-i18n="m_frm_d">Menggerakkan gambar diam (Start Frame) agar baju &amp; posisi super stabil.</span>
+        </button>
+        <button type="button" class="mode-card" id="mode-image" onclick="setFlowMode('image')">
+            <span class="mode-title" data-i18n="m_img_t">🖼️ Image: Ganti Kostum</span>
+            <span class="mode-desc" data-i18n="m_img_d">Buat foto diam Miki berbaju baru dulu di mode Image sebelum jadi video.</span>
+        </button>
     </div>
 
-    <div class="button-group-vertical">
-        <button class="btn-generate" onclick="generatePrompt()" data-i18n="btn_generate">Generate Prompt 🪄</button>
-        <button class="btn-clear" onclick="clearValues()" data-i18n="btn_clear">Clear Value 🗑️</button>
+    <!-- 2. IDENTITAS KARAKTER (LOCKED ANCHOR) -->
+    <div class="section-box">
+        <div class="section-title">
+            <span data-i18n="sec_char">1. Kunci Identitas Karakter (Samakan 100% dengan Foto Referensi)</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetMikiDefaults()" data-i18n="btn_reset_miki">↺ Reset Preset Miki</button>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label data-i18n="lbl_nama">Nama &amp; Jenis Karakter</label>
+                <input type="text" id="karakter" placeholder="Contoh: Miki, kucing Persia berbulu panjang krem aprikot">
+            </div>
+            <div class="form-group">
+                <label data-i18n="lbl_gaya">Gaya Visual</label>
+                <select id="gayaVisual">
+                    <option value="photorealistic">Photorealistic Live-Action (Sesuai Foto Asli)</option>
+                    <option value="3d_pixar">Animasi 3D Halus (Gaya Film Animasi)</option>
+                    <option value="cinematic_film">Sinematik Realistis 35mm (Film Look)</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>
+                <span data-i18n="lbl_ciriFisik">Ciri Fisik &amp; Aksesori Paten</span>
+                <span class="hint" data-i18n="hint_ciri">Harus sama persis dengan foto referensi</span>
+            </label>
+            <input type="text" id="ciriFisik">
+        </div>
+
+        <div class="form-group">
+            <label>
+                <span data-i18n="lbl_anatomi">Kunci Postur 2 Kaki &amp; Ekor (Anti-Ekor Hilang)</span>
+                <span class="hint" data-i18n="hint_anatomi">Hindari kata "postur manusia" agar ekor &amp; cakar tetap asli</span>
+            </label>
+            <input type="text" id="anatomi">
+            <div class="chip-row">
+                <button type="button" class="chip" onclick="setAnatomiPreset('walk')">🚶 Jalan 2 Kaki + Ekor Jelas</button>
+                <button type="button" class="chip" onclick="setAnatomiPreset('stand')">🧍 Berdiri 2 Kaki + Cakar Ekspresif</button>
+                <button type="button" class="chip" onclick="setAnatomiPreset('run')">🏃 Lari Kecil 2 Kaki + Ekor Mengayun</button>
+                <button type="button" class="chip" onclick="setAnatomiPreset('sit')">🪑 Duduk Tegak + Ekor Terlihat</button>
+            </div>
+        </div>
     </div>
 
+    <!-- 3. PAKAIAN, PROPERTI & 1 AKSI UTAMA -->
+    <div class="section-box">
+        <div class="section-title">
+            <span data-i18n="sec_action">2. Kostum, Properti &amp; 1 Aksi Utama (Klip 5–8 Detik)</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label>
+                    <span data-i18n="lbl_pakaian">Pakaian / Kostum (Opsional)</span>
+                    <span class="hint" data-i18n="hint_pakaian">Kosongkan jika polos sesuai foto</span>
+                </label>
+                <input type="text" id="pakaian" oninput="checkWarnings()" placeholder="Kosong = sesuai foto referensi (tanpa baju)">
+            </div>
+            <div class="form-group">
+                <label>
+                    <span data-i18n="lbl_properti">Properti yang Dipegang (Maks. 1 Benda)</span>
+                    <span class="hint" data-i18n="hint_prop">Otomatis dikunci ganda agar tidak lenyap</span>
+                </label>
+                <input type="text" id="properti" placeholder="Contoh: keranjang anyaman bambu kecil">
+            </div>
+        </div>
+
+        <div id="outfitWarning" class="alert-tip">
+            💡 <strong>Tips Anti-Baju Hilang:</strong> Karena foto referensi Miki asli tidak memakai baju, mengganti kostum langsung di mode Video kadang membuat baju memudar. Untuk hasil 100% stabil, klik mode <strong>"🖼️ Image: Ganti Kostum"</strong> di atas dulu untuk bikin 1 gambar Miki berbaju baru, lalu gunakan gambar itu di mode <strong>Frames</strong>!
+        </div>
+
+        <div class="form-group" style="margin-top:12px;">
+            <label>
+                <span data-i18n="lbl_aksi">1 Aksi Utama &amp; Ekspresi (Jangan terlalu banyak aksi dalam 1 klip)</span>
+                <span class="hint" id="aksiCount">0 kata</span>
+            </label>
+            <textarea id="aksiUtama" oninput="updateActionCounter()" placeholder="Fokus pada 1 gerakan jelas untuk klip 5 detik. Contoh: berjalan riang menyusuri pasar pagi sambil membawa keranjang di cakar kanan, sesekali menoleh dengan mata berbinar..."></textarea>
+        </div>
+    </div>
+
+    <!-- 4. LATAR, KAMERA, CAHAYA & AUDIO -->
+    <div class="section-box">
+        <div class="section-title">
+            <span data-i18n="sec_scene">3. Latar, Pencahayaan, Kamera &amp; Audio Native Flow</span>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label data-i18n="lbl_latar">Lokasi / Latar Belakang</label>
+                <input type="text" id="latar" placeholder="Contoh: jalanan pasar tradisional pagi yang cerah">
+            </div>
+            <div class="form-group">
+                <label data-i18n="lbl_figuran">Kontrol Latar &amp; Figuran (Anti-Halusinasi)</label>
+                <select id="kontrolLatar">
+                    <option value="empty_bokeh">Latar sepi &amp; blur lembut (bokeh) — Paling Stabil</option>
+                    <option value="distant_blur">Suasana ramai samar/blur di kejauhan (tanpa figuran dekat)</option>
+                    <option value="no_extras">Kosong tanpa figuran lain sama sekali</option>
+                    <option value="animal_bg_soft">Figuran hewan samar di latar belakang yang blur</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <div class="form-group">
+                <label data-i18n="lbl_suasana">Pencahayaan &amp; Waktu (Samakan di 3 Klip)</label>
+                <input type="text" id="suasana" placeholder="Contoh: cahaya matahari pagi yang hangat dan cerah">
+                <div class="chip-row">
+                    <button type="button" class="chip" onclick="setLighting('warm morning sunlight, bright natural daylight')">☀️ Pagi Hangat</button>
+                    <button type="button" class="chip" onclick="setLighting('golden hour afternoon sunlight, soft warm glow')">🌇 Golden Hour</button>
+                    <button type="button" class="chip" onclick="setLighting('soft cozy indoor warm lighting')">🏠 Indoor Hangat</button>
+                    <button type="button" class="chip" onclick="setLighting('rainy overcast daylight, soft diffused lighting')">🌧️ Mendung/Hujan</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label data-i18n="lbl_kamera">Framing &amp; Pergerakan Kamera</label>
+                <select id="kameraPreset" onchange="applyCameraPreset()" style="margin-bottom:6px;">
+                    <option value="custom">-- Pilih Preset Kamera (atau ketik manual di bawah) --</option>
+                    <option value="tracking_full">Medium full-body tracking shot (Seluruh badan + ekor terlihat)</option>
+                    <option value="dolly_front">Smooth slow dolly backward mengikuti Miki berjalan ke kamera</option>
+                    <option value="mcu_tag">Medium close-up (Menonjolkan ekspresi &amp; kalung MIKI)</option>
+                    <option value="side_track">Dynamic side-angle tracking shot (Cocok untuk adegan lari)</option>
+                    <option value="static_mid">Static eye-level medium full shot (Stabil tanpa goyang)</option>
+                </select>
+                <input type="text" id="kamera" placeholder="Contoh: medium full-body tracking shot yang halus">
+            </div>
+        </div>
+
+        <div class="form-group" id="audioGroup">
+            <label>
+                <span data-i18n="lbl_audio">Audio / Efek Suara (Didukung langsung oleh Google Flow)</span>
+                <span class="hint" data-i18n="hint_audio">Suara langkah, meong lembut, suasana sekitar</span>
+            </label>
+            <input type="text" id="audio" placeholder="Contoh: suara langkah kaki kecil ritmis, meong lembut ceria, suasana pasar pagi">
+        </div>
+
+        <div class="toggle-row">
+            <label class="checkbox-label">
+                <input type="checkbox" id="safeZoneReels" checked>
+                <span data-i18n="chk_reels">📱 Kunci Safe Zone Reels / FB Pro 9:16 (Miki tetap di tengah frame)</span>
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" id="autoEnglish" checked>
+                <span data-i18n="chk_en">🌐 Output Otomatis Bahasa Inggris (Paling Akurat di Google Flow)</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- TOMBOL UTAMA -->
+    <div class="action-bar">
+        <button type="button" class="btn btn-primary" id="btnGenerate" onclick="generatePrompt()" data-i18n="btn_generate">✨ Generate Prompt Flow</button>
+        <button type="button" class="btn btn-secondary" onclick="loadExampleStory()" data-i18n="btn_example">🎬 Isi Contoh Cerita</button>
+        <button type="button" class="btn btn-danger" onclick="clearSceneFields()" data-i18n="btn_clear">🗑️ Bersihkan Adegan</button>
+    </div>
+
+    <!-- HASIL OUTPUT -->
     <div class="output-section">
-        <label data-i18n="lbl_output">Hasil Prompt Final:</label>
-        <textarea id="output" readonly></textarea>
-        <div class="button-group">
-            <button class="btn-copy" onclick="copyPrompt()" data-i18n="btn_copy">Copy ke Clipboard 📋</button>
+        <div class="output-header">
+            <label style="margin:0; font-size:15px;" data-i18n="lbl_output">Hasil Prompt Sinematik Siap Pakai (Copy ke Google Flow):</label>
+            <span class="badge" id="qualityBadge">Siap Generate</span>
+        </div>
+        <textarea id="output" readonly placeholder="Klik 'Generate Prompt Flow' untuk merangkai prompt sinematik..."></textarea>
+        <div class="output-actions">
+            <button type="button" class="btn btn-success" onclick="copyPrompt()" data-i18n="btn_copy">📋 Copy Prompt ke Clipboard</button>
+            <button type="button" class="btn btn-secondary" onclick="saveToSlot(1)">+ Simpan ke Klip 1</button>
+            <button type="button" class="btn btn-secondary" onclick="saveToSlot(2)">+ Simpan ke Klip 2</button>
+            <button type="button" class="btn btn-secondary" onclick="saveToSlot(3)">+ Simpan ke Klip 3</button>
+        </div>
+    </div>
+
+    <!-- STORYBOARD 15 DETIK (3 KLIP x 5 DETIK) -->
+    <div class="storyboard-section">
+        <div class="section-title" style="margin-bottom:4px;">
+            <span data-i18n="sec_story">🎞️ Papan Cerita 15 Detik (3 Klip x 5 Detik untuk Scenebuilder Flow)</span>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="copyAllSlots()">📋 Copy Semua 3 Klip</button>
+        </div>
+        <p style="margin:0 0 8px 0; font-size:12.5px; color:var(--muted);">
+            Simpan masing-masing adegan di sini agar konsisten pencahayaan &amp; tokohnya, lalu gabungkan di <strong>Scenebuilder</strong> Google Flow.
+        </p>
+        <div class="slot-grid">
+            <div class="slot-card">
+                <h4>Klip 1 (0–5 dtk • Hook)</h4>
+                <div class="slot-preview" id="slot-1">Belum ada prompt tersimpan.</div>
+                <div class="slot-btns">
+                    <button type="button" class="btn btn-success btn-sm" onclick="copySlot(1)">Copy</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearSlot(1)">Hapus</button>
+                </div>
+            </div>
+            <div class="slot-card">
+                <h4>Klip 2 (5–10 dtk • Aksi/Konflik)</h4>
+                <div class="slot-preview" id="slot-2">Belum ada prompt tersimpan.</div>
+                <div class="slot-btns">
+                    <button type="button" class="btn btn-success btn-sm" onclick="copySlot(2)">Copy</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearSlot(2)">Hapus</button>
+                </div>
+            </div>
+            <div class="slot-card">
+                <h4>Klip 3 (10–15 dtk • Ending)</h4>
+                <div class="slot-preview" id="slot-3">Belum ada prompt tersimpan.</div>
+                <div class="slot-btns">
+                    <button type="button" class="btn btn-success btn-sm" onclick="copySlot(3)">Copy</button>
+                    <button type="button" class="btn btn-danger btn-sm" onclick="clearSlot(3)">Hapus</button>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
-<script>
-    // Kamus Bahasa & Nilai Bawaan (Default Values)
-    const translations = {
-        id: {
-            lbl_karakter: "Karakter Utama",
-            lbl_ciriFisik: "Ciri Fisik",
-            lbl_anatomi: "Anatomi",
-            lbl_pakaian: "Pakaian",
-            lbl_alurCerita: "Alur Cerita (Sekuens Aksi Bersambung)",
-            lbl_latar: "Latar Belakang",
-            lbl_suasana: "Suasana / Pencahayaan",
-            lbl_kamera: "Pergerakan Kamera",
-            lbl_instruksi: "Instruksi Mutlak (Penegasan Karakter)",
-            lbl_output: "Hasil Prompt Final:",
-            btn_generate: "Generate Prompt 🪄",
-            btn_clear: "Clear Value 🗑️",
-            btn_copy: "Copy ke Clipboard 📋",
-            
-            def_karakter: "kucing Persia berbulu sangat tebal, mengembang, berwarna krem persik",
-            def_ciriFisik: "mata besar kuning-hijau, hidung merah muda, bantal kaki merah muda, dan ekor mengembang",
-            def_anatomi: "ANTROPOMORFIK mutlak (berpostur manusia, berdiri tegak dengan 2 kaki)",
-            def_pakaian: "kemeja putih dan dasi merah",
-            def_alurCerita: "Awalnya, si kucing duduk tegak di kursi kantor sambil mengetik cepat di laptop. Tiba-tiba, layar berubah menjadi biru akibat error. Menyadari hal itu, ia langsung mengangkat kedua tangannya memegang kepala dengan panik, lalu perlahan menenggelamkan wajahnya ke meja.",
-            def_latar: "ruang kantor yang sibuk.",
-            def_suasana: "cahaya lampu dan sore hari.",
-            def_kamera: "statik, awalnya diam lalu ikut bergerak perlahan mendekat.",
-            def_instruksi: "Dunia ini eksklusif hanya dihuni oleh hewan antropomorfik. Semua karakter yang muncul di layar, termasuk figuran di latar belakang, wajib berupa hewan bipedal (berdiri tegak dengan dua kaki) bergaya karakter fiksi.",
+<div class="toast" id="toast"></div>
 
-            alert_empty: "Silakan klik 'Generate Prompt' terlebih dahulu sebelum menyalin.",
-            alert_success: "Prompt berhasil disalin! 🚀",
-            alert_fail: "Gagal menyalin teks: ",
-            txt_loading: "Menerjemahkan & Memproses... ⏳"
+<script>
+    const MIKI_DEFAULTS = {
+        karakter: "Miki, kucing Persia berbulu panjang tebal berwarna krem aprikot",
+        ciriFisik: "mata besar bulat berwarna kuning kecokelatan (amber), hidung merah muda, bantal kaki merah muda, ekor kucing lebat mengembang, dan memakai kalung kulit cokelat dengan liontin emas bulat bertuliskan \"MIKI\"",
+        anatomi: "berjalan tegak menggunakan dua kaki belakang seperti karakter film, kedua cakar depan berbulu mengayun alami di samping badan, ekor panjang lebat tetap terlihat jelas mengayun di belakang untuk keseimbangan",
+        pakaian: "",
+        properti: "keranjang anyaman bambu kecil",
+        aksiUtama: "berjalan santai dan percaya diri menyusuri lorong pasar pagi sambil menenteng keranjang kecil di satu cakar depan, sesekali menoleh ke depan dengan ekspresi ceria",
+        latar: "pasar tradisional pagi Indonesia yang bersih dan cerah",
+        suasana: "cahaya matahari pagi yang hangat dan alami",
+        kamera: "medium full-body tracking shot yang halus mengikuti gerakan dari depan agak miring",
+        audio: "suara langkah kaki kecil yang ritmis, meong lembut ceria, dan suasana pagi pasar yang hangat di kejauhan",
+        gayaVisual: "photorealistic",
+        kontrolLatar: "empty_bokeh"
+    };
+
+    const ANATOMI_PRESETS = {
+        walk: "berjalan tegak menggunakan dua kaki belakang, kedua cakar depan berbulu mengayun alami, ekor panjang lebat tetap terlihat jelas mengayun di belakang untuk keseimbangan",
+        stand: "berdiri tegak stabil dengan dua kaki belakang, kedua cakar depan berbulu bergerak ekspresif, ekor kucing lebat tetap terlihat jelas di belakang",
+        run: "berlari kecil cepat dengan langkah dua kaki belakang yang menggemaskan, kedua cakar depan mengayun kuat, bulu dan ekor lebat memantul jelas di belakang",
+        sit: "duduk tegak dengan kedua cakar depan berbulu beraktivitas di depan badan, ekor kucing yang lebat tetap terlihat jelas di samping tubuh"
+    };
+
+    const CAMERA_PRESETS = {
+        tracking_full: "medium full-body tracking shot yang halus mengikuti karakter agar seluruh badan, kaki, dan ekor terlihat jelas",
+        dolly_front: "smooth slow camera dolly backward mengikuti karakter yang berjalan mendekat ke arah kamera",
+        mcu_tag: "medium close-up shot setinggi mata yang menonjolkan ekspresi wajah dan liontin kalung emas bertuliskan MIKI",
+        side_track: "dynamic side-angle tracking shot yang halus mengikuti gerakan lari karakter",
+        static_mid: "static eye-level medium full-body shot yang stabil tanpa goyang"
+    };
+
+    const STYLE_MAP_EN = {
+        photorealistic: "Photorealistic live-action",
+        "3d_pixar": "High-end 3D animated film style",
+        cinematic_film: "Cinematic 35mm realistic live-action"
+    };
+
+    const STYLE_MAP_ID = {
+        photorealistic: "Gaya video live-action fotorealistis",
+        "3d_pixar": "Gaya film animasi 3D berkualitas tinggi",
+        cinematic_film: "Gaya film live-action sinematik 35mm"
+    };
+
+    const BG_CONTROL_EN = {
+        empty_bokeh: "Quiet uncluttered background with soft natural depth-of-field bokeh, keeping full visual focus on the main cat.",
+        distant_blur: "Softly blurred distant ambient activity far in the background with no close extras blocking the frame, keeping sharp focus on the main cat.",
+        no_extras: "Completely empty background with no other people or characters in the scene, keeping clean focus on the main cat.",
+        animal_bg_soft: "Softly out-of-focus background with a few distant blurred animal silhouettes, keeping sharp uninterrupted focus on the main cat."
+    };
+
+    const BG_CONTROL_ID = {
+        empty_bokeh: "Latar belakang rapi dan tidak ramai dengan efek blur lembut (bokeh) agar fokus penuh pada kucing utama.",
+        distant_blur: "Suasana latar di kejauhan dibuat blur lembut tanpa figuran dekat yang mengganggu fokus pada kucing utama.",
+        no_extras: "Latar belakang bersih tanpa figuran atau karakter lain sama sekali, fokus penuh pada kucing utama.",
+        animal_bg_soft: "Latar belakang blur lembut dengan beberapa siluet karakter hewan samar di kejauhan, fokus tajam tetap pada kucing utama."
+    };
+
+    const UI_TEXT = {
+        id: {
+            subtitle: "Anti ekor/baju/properti hilang • Dioptimalkan untuk Google Flow (Ingredients, Frames & Reels 9:16)",
+            m_ing_t: "🧩 Video: Ingredients",
+            m_ing_d: "Konsisten pakai foto referensi Miki di berbagai cerita & lokasi.",
+            m_frm_t: "🎞️ Video: Frames",
+            m_frm_d: "Menggerakkan gambar diam (Start Frame) agar baju & posisi super stabil.",
+            m_img_t: "🖼️ Image: Ganti Kostum",
+            m_img_d: "Buat foto diam Miki berbaju baru dulu di mode Image sebelum jadi video.",
+            sec_char: "1. Kunci Identitas Karakter (Samakan 100% dengan Foto Referensi)",
+            btn_reset_miki: "↺ Reset Preset Miki",
+            lbl_nama: "Nama & Jenis Karakter",
+            lbl_gaya: "Gaya Visual",
+            lbl_ciriFisik: "Ciri Fisik & Aksesori Paten",
+            hint_ciri: "Harus sama persis dengan foto referensi",
+            lbl_anatomi: "Kunci Postur 2 Kaki & Ekor (Anti-Ekor Hilang)",
+            hint_anatomi: "Hindari kata \"postur manusia\" agar ekor & cakar tetap asli",
+            sec_action: "2. Kostum, Properti & 1 Aksi Utama (Klip 5–8 Detik)",
+            lbl_pakaian: "Pakaian / Kostum (Opsional)",
+            hint_pakaian: "Kosongkan jika polos sesuai foto",
+            lbl_properti: "Properti yang Dipegang (Maks. 1 Benda)",
+            hint_prop: "Otomatis dikunci ganda agar tidak lenyap",
+            lbl_aksi: "1 Aksi Utama & Ekspresi (Jangan terlalu banyak aksi dalam 1 klip)",
+            sec_scene: "3. Latar, Pencahayaan, Kamera & Audio Native Flow",
+            lbl_latar: "Lokasi / Latar Belakang",
+            lbl_figuran: "Kontrol Latar & Figuran (Anti-Halusinasi)",
+            lbl_suasana: "Pencahayaan & Waktu (Samakan di 3 Klip)",
+            lbl_kamera: "Framing & Pergerakan Kamera",
+            lbl_audio: "Audio / Efek Suara (Didukung langsung oleh Google Flow)",
+            hint_audio: "Suara langkah, meong lembut, suasana sekitar",
+            chk_reels: "📱 Kunci Safe Zone Reels / FB Pro 9:16 (Miki tetap di tengah frame)",
+            chk_en: "🌐 Output Otomatis Bahasa Inggris (Paling Akurat di Google Flow)",
+            btn_generate: "✨ Generate Prompt Flow",
+            btn_example: "🎬 Isi Contoh Cerita",
+            btn_clear: "🗑️ Bersihkan Adegan",
+            lbl_output: "Hasil Prompt Sinematik Siap Pakai (Copy ke Google Flow):",
+            btn_copy: "📋 Copy Prompt ke Clipboard",
+            sec_story: "🎞️ Papan Cerita 15 Detik (3 Klip x 5 Detik untuk Scenebuilder Flow)"
         },
         en: {
-            lbl_karakter: "Main Character",
-            lbl_ciriFisik: "Physical Features",
-            lbl_anatomi: "Anatomy",
-            lbl_pakaian: "Clothing / Outfit",
-            lbl_alurCerita: "Storyline (Continuous Action Sequence)",
-            lbl_latar: "Background / Setting",
-            lbl_suasana: "Atmosphere / Lighting",
-            lbl_kamera: "Camera Movement",
-            lbl_instruksi: "Absolute Instruction (Character Enforcement)",
-            lbl_output: "Final Prompt Result:",
-            btn_generate: "Generate Prompt 🪄",
-            btn_clear: "Clear Value 🗑️",
-            btn_copy: "Copy to Clipboard 📋",
-            
-            def_karakter: "fluffy Persian cat with very thick, peach-cream colored fur",
-            def_ciriFisik: "big yellow-green eyes, pink nose, pink paw pads, and a fluffy tail",
-            def_anatomi: "strictly ANTHROPOMORPHIC (human posture, standing upright on 2 legs)",
-            def_pakaian: "white shirt and a red tie",
-            def_alurCerita: "Initially, the cat sits upright in an office chair typing rapidly on a laptop. Suddenly, the screen turns blue due to an error. Realizing this, it immediately raises both hands to hold its head in panic, then slowly buries its face into the desk.",
-            def_latar: "a busy office space.",
-            def_suasana: "indoor office lighting, late afternoon atmosphere.",
-            def_kamera: "static initially, then slowly zooms in.",
-            def_instruksi: "This world is exclusively inhabited by anthropomorphic animals. All characters appearing on screen, including background extras, must be bipedal animals (standing on two legs) in a fictional character style.",
-
-            alert_empty: "Please click 'Generate Prompt' before copying.",
-            alert_success: "Prompt successfully copied! 🚀",
-            alert_fail: "Failed to copy text: ",
-            txt_loading: "Translating & Processing... ⏳"
+            subtitle: "Prevents disappearing tails, outfits & props • Optimized for Google Flow (Ingredients, Frames & 9:16 Reels)",
+            m_ing_t: "🧩 Video: Ingredients",
+            m_ing_d: "Keep Miki consistent across scenes using the original reference photo.",
+            m_frm_t: "🎞️ Video: Frames",
+            m_frm_d: "Animate a locked Start Frame for maximum outfit & pose stability.",
+            m_img_t: "🖼️ Image: Outfit Still",
+            m_img_d: "Generate a 9:16 still image in a new outfit first before animating.",
+            sec_char: "1. Locked Character Identity (Match Reference Photo 100%)",
+            btn_reset_miki: "↺ Reset Miki Preset",
+            lbl_nama: "Character Name & Breed",
+            lbl_gaya: "Visual Style",
+            lbl_ciriFisik: "Locked Physical Features & Accessories",
+            hint_ciri: "Must match your reference image exactly",
+            lbl_anatomi: "Bipedal Posture & Tail Lock (Anti-Vanishing Tail)",
+            hint_anatomi: "Avoid \"human posture\" so tail & paws stay intact",
+            sec_action: "2. Outfit, Prop & 1 Clear Action (5–8s Clip)",
+            lbl_pakaian: "Outfit / Clothing (Optional)",
+            hint_pakaian: "Leave blank if matching plain reference",
+            lbl_properti: "Held Prop (Max 1 Object)",
+            hint_prop: "Auto re-anchored so it won't vanish",
+            lbl_aksi: "1 Main Action & Expression (Keep 1 beat per clip)",
+            sec_scene: "3. Setting, Lighting, Camera & Native Flow Audio",
+            lbl_latar: "Location / Environment",
+            lbl_figuran: "Background & Extras Stability Control",
+            lbl_suasana: "Lighting & Time of Day (Keep identical across 3 clips)",
+            lbl_kamera: "Framing & Camera Movement",
+            lbl_audio: "Native Audio / Sound Design",
+            hint_audio: "Footsteps, soft meow, ambient sound",
+            chk_reels: "📱 Lock 9:16 Reels / FB Pro Safe Zone (Keep centered)",
+            chk_en: "🌐 Auto-Translate Output to English (Best Accuracy in Google Flow)",
+            btn_generate: "✨ Generate Flow Prompt",
+            btn_example: "🎬 Load Sample Story",
+            btn_clear: "🗑️ Clear Scene",
+            lbl_output: "Final Cinematic Prompt (Ready for Google Flow):",
+            btn_copy: "📋 Copy Prompt to Clipboard",
+            sec_story: "🎞️ 15-Second Storyboard (3 Clips x 5s for Flow Scenebuilder)"
         }
     };
 
-    let currentLang = localStorage.getItem('app_lang') || 'id';
-    let isFirstLoad = true;
-    const inputIds = ['karakter', 'ciriFisik', 'anatomi', 'pakaian', 'alurCerita', 'latar', 'suasana', 'kamera', 'instruksi'];
+    let currentUILang = localStorage.getItem("flow_v2_ui_lang") || "id";
+    let currentMode = localStorage.getItem("flow_v2_mode") || "ingredients";
+    const SAVED_FIELDS = ["karakter", "ciriFisik", "anatomi", "pakaian", "properti", "aksiUtama", "latar", "suasana", "kamera", "audio", "gayaVisual", "kontrolLatar"];
 
-    // Fungsi Fetch API Google Translate
-    async function translateText(text, targetLang) {
-        if (!text.trim()) return "";
-        try {
-            // sl=auto akan mendeteksi bahasa sumber otomatis
-            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${targetLang}&dt=t&q=${encodeURIComponent(text)}`;
-            const response = await fetch(url);
-            const data = await response.json();
-            return data[0].map(item => item[0]).join("");
-        } catch (error) {
-            console.error("Gagal menerjemahkan:", error);
-            return text; // Kembalikan teks asli jika API gagal
+    function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function setUILang(lang) {
+        currentUILang = lang;
+        localStorage.setItem("flow_v2_ui_lang", lang);
+        document.getElementById("ui-id").classList.toggle("active", lang === "id");
+        document.getElementById("ui-en").classList.toggle("active", lang === "en");
+
+        document.querySelectorAll("[data-i18n]").forEach(el => {
+            const key = el.getAttribute("data-i18n");
+            if (UI_TEXT[lang][key]) el.textContent = UI_TEXT[lang][key];
+        });
+    }
+
+    function setFlowMode(mode) {
+        currentMode = mode;
+        localStorage.setItem("flow_v2_mode", mode);
+        ["ingredients", "frames", "image"].forEach(m => {
+            document.getElementById("mode-" + m).classList.toggle("active", m === mode);
+        });
+        // Sembunyikan input Audio saat mode Image
+        document.getElementById("audioGroup").style.display = (mode === "image") ? "none" : "block";
+        checkWarnings();
+    }
+
+    function setAnatomiPreset(type) {
+        document.getElementById("anatomi").value = ANATOMI_PRESETS[type];
+        saveFormState();
+    }
+
+    function setLighting(val) {
+        document.getElementById("suasana").value = val;
+        saveFormState();
+    }
+
+    function applyCameraPreset() {
+        const val = document.getElementById("kameraPreset").value;
+        if (val !== "custom" && CAMERA_PRESETS[val]) {
+            document.getElementById("kamera").value = CAMERA_PRESETS[val];
+            saveFormState();
         }
     }
 
-    function setLanguage(lang) {
-        if (lang === currentLang && !isFirstLoad) return;
-        currentLang = lang;
-        localStorage.setItem('app_lang', lang);
-
-        // Update Tombol Aktif & Teks UI
-        document.getElementById('btn-id').classList.toggle('active', lang === 'id');
-        document.getElementById('btn-en').classList.toggle('active', lang === 'en');
-        document.documentElement.lang = lang;
-
-        document.querySelectorAll('[data-i18n]').forEach(el => {
-            const key = el.getAttribute('data-i18n');
-            if (translations[lang][key]) {
-                el.textContent = translations[lang][key];
-            }
-        });
-
-        if (isFirstLoad) {
-            // Saat pertama dimuat, berikan nilai bawaan tanpa terjemahan
-            inputIds.forEach(id => {
-                const el = document.getElementById(id);
-                if (!el.value) el.value = translations[lang]["def_" + id];
-            });
-            isFirstLoad = false;
-            generatePrompt(); 
+    function checkWarnings() {
+        const pakaian = document.getElementById("pakaian").value.trim();
+        const warnBox = document.getElementById("outfitWarning");
+        if (pakaian.length > 0 && currentMode === "ingredients") {
+            warnBox.classList.add("show");
         } else {
-            // Jika user secara manual mengganti bahasa, langsung generate ulang & terjemahkan
-            generatePrompt();
+            warnBox.classList.remove("show");
         }
+    }
+
+    function updateActionCounter() {
+        const txt = document.getElementById("aksiUtama").value.trim();
+        const words = txt ? txt.split(/\s+/).length : 0;
+        const el = document.getElementById("aksiCount");
+        el.textContent = words + (currentUILang === "id" ? " kata" : " words") + (words > 35 ? " (⚠️ terlalu panjang untuk 1 klip 5 dtk)" : "");
+        el.style.color = words > 35 ? "#dc2626" : "#64748b";
+    }
+
+    function saveFormState() {
+        const data = {};
+        SAVED_FIELDS.forEach(id => {
+            data[id] = document.getElementById(id).value;
+        });
+        data.safeZoneReels = document.getElementById("safeZoneReels").checked;
+        data.autoEnglish = document.getElementById("autoEnglish").checked;
+        localStorage.setItem("flow_v2_form", JSON.stringify(data));
+    }
+
+    function loadFormState() {
+        const raw = localStorage.getItem("flow_v2_form");
+        if (!raw) {
+            resetMikiDefaults(false);
+            return;
+        }
+        try {
+            const data = JSON.parse(raw);
+            SAVED_FIELDS.forEach(id => {
+                if (data[id] !== undefined) document.getElementById(id).value = data[id];
+            });
+            if (data.safeZoneReels !== undefined) document.getElementById("safeZoneReels").checked = data.safeZoneReels;
+            if (data.autoEnglish !== undefined) document.getElementById("autoEnglish").checked = data.autoEnglish;
+        } catch (e) {
+            resetMikiDefaults(false);
+        }
+    }
+
+    function resetMikiDefaults(notify = true) {
+        Object.keys(MIKI_DEFAULTS).forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.value = MIKI_DEFAULTS[id];
+        });
+        document.getElementById("kameraPreset").value = "tracking_full";
+        saveFormState();
+        checkWarnings();
+        updateActionCounter();
+        if (notify) showToast("Preset karakter Miki berhasil dipulihkan!");
+    }
+
+    function loadExampleStory() {
+        const examples = [
+            {
+                pakaian: "",
+                properti: "keranjang anyaman bambu kecil",
+                aksiUtama: "berjalan santai dan percaya diri menyusuri lorong pasar pagi sambil menenteng keranjang kecil di satu cakar depan, sesekali menoleh dengan mata berbinar ceria",
+                latar: "pasar tradisional pagi yang cerah dan rapi",
+                suasana: "cahaya matahari pagi yang hangat dan alami",
+                kamera: CAMERA_PRESETS.tracking_full,
+                audio: "suara langkah kaki kecil ritmis, meong lembut ceria, dan suasana pasar pagi yang hangat di kejauhan"
+            },
+            {
+                pakaian: "",
+                properti: "gelas es kopi kecil dengan sedotan",
+                aksiUtama: "berjalan cepat sedikit terburu-buru di trotoar kota sambil memegang gelas es kopi dengan hati-hati di satu cakar depan, ekspresi fokus dan lucu",
+                latar: "trotoar kota yang bersih dengan pepohonan hijau di pagi hari",
+                suasana: "cahaya matahari pagi cerah dan segar",
+                kamera: CAMERA_PRESETS.dolly_front,
+                audio: "suara langkah kaki cepat di trotoar, es batu beradu pelan di gelas, dan suasana kota pagi yang lembut"
+            },
+            {
+                pakaian: "celemek masak biru muda sederhana",
+                properti: "spatula kayu kecil",
+                aksiUtama: "berdiri tegak di depan meja dapur sambil mengaduk perlahan panci kecil menggunakan spatula kayu, ekspresi serius namun menggemaskan, lalu tersenyum puas",
+                latar: "dapur rumah minimalis yang terang dan rapi",
+                suasana: "cahaya ruangan pagi yang hangat masuk dari jendela samping",
+                kamera: CAMERA_PRESETS.mcu_tag,
+                audio: "suara masakan mendidih pelan, gesekan lembut spatula kayu, dan dengkur halus puas"
+            }
+        ];
+        const pick = examples[Math.floor(Math.random() * examples.length)];
+        Object.keys(pick).forEach(k => document.getElementById(k).value = pick[k]);
+        saveFormState();
+        checkWarnings();
+        updateActionCounter();
+        showToast("Contoh adegan baru dimuat! Klik Generate Prompt.");
+    }
+
+    function clearSceneFields() {
+        ["pakaian", "properti", "aksiUtama", "latar", "suasana", "kamera", "audio"].forEach(id => {
+            document.getElementById(id).value = "";
+        });
+        document.getElementById("kameraPreset").value = "custom";
+        document.getElementById("output").value = "";
+        saveFormState();
+        checkWarnings();
+        updateActionCounter();
+        showToast("Kolom adegan dibersihkan (Identitas Miki tetap aman).");
+    }
+
+    // Terjemahkan teks hanya untuk output (tidak merusak teks input asli user!)
+    async function translateToEnglish(text) {
+        if (!text || !text.trim()) return "";
+        try {
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=en&dt=t&q=${encodeURIComponent(text)}`;
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            return data[0].map(item => item[0]).join("").trim();
+        } catch (err) {
+            console.warn("Translate fallback:", err);
+            return text;
+        }
+    }
+
+    function cleanSentence(str) {
+        return (str || "").trim().replace(/^[.,;:\s]+|[.,;:\s]+$/g, "");
     }
 
     async function generatePrompt() {
-        const btn = document.querySelector('.btn-generate');
-        const originalText = translations[currentLang].btn_generate;
-        
-        // Ubah tombol jadi loading karena kita akan hit API
-        btn.textContent = translations[currentLang].txt_loading;
+        const btn = document.getElementById("btnGenerate");
+        const oldLabel = btn.textContent;
         btn.disabled = true;
+        btn.textContent = "⏳ Merangkai & Memproses...";
+        saveFormState();
 
-        let vals = {};
-        const otherLang = currentLang === 'id' ? 'en' : 'id';
+        const useEnglish = document.getElementById("autoEnglish").checked;
+        const safeZone = document.getElementById("safeZoneReels").checked;
+        const styleKey = document.getElementById("gayaVisual").value;
+        const bgKey = document.getElementById("kontrolLatar").value;
 
-        // 1. Loop semua input & terjemahkan jika nilainya hasil ketikan user
-        await Promise.all(inputIds.map(async (id) => {
-            const el = document.getElementById(id);
-            let text = el.value.trim();
-            
-            if (text === "") {
-                vals[id] = "";
-            } else if (text === translations[otherLang]["def_" + id]) {
-                // Jika isinya adalah teks bawaan (default) dari bahasa sebelumnya, 
-                // cukup ganti silang ke bawaan bahasa target agar menghemat API
-                text = translations[currentLang]["def_" + id];
-                el.value = text;
-                vals[id] = text;
-            } else if (text === translations[currentLang]["def_" + id]) {
-                // Jika sudah merupakan bawaan bahasa saat ini, biarkan saja
-                vals[id] = text;
-            } else {
-                // JIKA USER MENGETIK INPUT CUSTOM, TERJEMAHKAN OTOMATIS!
-                text = await translateText(text, currentLang);
-                el.value = text; // Tampilkan teks yang sudah diterjemahkan kembali ke dalam input box
-                vals[id] = text;
-            }
-        }));
+        const raw = {
+            karakter: cleanSentence(document.getElementById("karakter").value),
+            ciriFisik: cleanSentence(document.getElementById("ciriFisik").value),
+            anatomi: cleanSentence(document.getElementById("anatomi").value),
+            pakaian: cleanSentence(document.getElementById("pakaian").value),
+            properti: cleanSentence(document.getElementById("properti").value),
+            aksiUtama: cleanSentence(document.getElementById("aksiUtama").value),
+            latar: cleanSentence(document.getElementById("latar").value),
+            suasana: cleanSentence(document.getElementById("suasana").value),
+            kamera: cleanSentence(document.getElementById("kamera").value),
+            audio: cleanSentence(document.getElementById("audio").value)
+        };
 
-        // 2. Merakit Hasil Akhir berdasarkan bahasa
-        let hasilPrompt = "";
-        if (currentLang === 'id') {
-            hasilPrompt = `Gunakan karakter dari gambar referensi yang dilampirkan sebagai subjek utama. Secara spesifik, karakter ini adalah ${vals.karakter}. Ia memiliki ${vals.ciriFisik}.
-
-Pertahankan wajah dan corak aslinya, namun ubah anatominya menjadi ${vals.anatomi}. Karakter ini mengenakan ${vals.pakaian}.
-
-[Alur Cerita]
-${vals.alurCerita}
-
-Latar belakang: ${vals.latar}
-Suasana: ${vals.suasana}
-Pergerakan Kamera: ${vals.kamera}
-
-(Instruksi Mutlak: ${vals.instruksi}).`;
-        } else {
-            hasilPrompt = `Use the character from the attached reference image as the main subject. Specifically, this character is a ${vals.karakter}. It has ${vals.ciriFisik}.
-
-Retain its original face and markings, but change its anatomy to ${vals.anatomi}. The character is wearing ${vals.pakaian}.
-
-[Storyline]
-${vals.alurCerita}
-
-Background: ${vals.latar}
-Atmosphere: ${vals.suasana}
-Camera Movement: ${vals.kamera}
-
-(Absolute Instruction: ${vals.instruksi}).`;
+        let f = { ...raw };
+        if (useEnglish) {
+            const keys = Object.keys(raw);
+            const translated = await Promise.all(keys.map(k => translateToEnglish(raw[k])));
+            keys.forEach((k, idx) => f[k] = cleanSentence(translated[idx]));
         }
 
-        document.getElementById('output').value = hasilPrompt;
+        let finalPrompt = "";
 
-        // Kembalikan status tombol
-        btn.textContent = originalText;
+        if (useEnglish) {
+            const styleStr = STYLE_MAP_EN[styleKey];
+            const bgControlStr = BG_CONTROL_EN[bgKey];
+            const ratioNote = safeZone
+                ? "Vertical 9:16 composition, keeping the cat centered in the middle safe zone of the frame with full body and tail visible."
+                : "Well-balanced cinematic composition keeping the subject clearly framed with full body and tail visible.";
+
+            // Re-anchoring pakaian & properti agar tidak hilang di tengah klip
+            const outfitIntro = f.pakaian
+                ? `wearing ${f.pakaian} consistently`
+                : `with natural fluffy fur and no extra clothes, wearing only the collar from the reference image`;
+
+            const continuityLock = (() => {
+                const locks = ["with its fluffy cream tail clearly visible swaying behind throughout the entire shot"];
+                if (f.pakaian) locks.push(`continuously wearing ${f.pakaian}`);
+                if (f.properti) locks.push(`firmly holding ${f.properti} consistently without disappearing`);
+                return locks.join(", ");
+            })();
+
+            if (currentMode === "ingredients") {
+                // Mode Video Ingredients (Paragraf sinematik mengalir, optimal untuk Flow)
+                let p1 = `${styleStr} video. ${f.karakter || "The cat"} from the reference image, preserving the exact face, fur texture, and markings (${f.ciriFisik}), ${outfitIntro}.`;
+                let actionPart = f.aksiUtama || "walks cheerfully forward";
+                let propPart = f.properti ? ` while holding ${f.properti}` : "";
+                let p2 = `Moving upright on two hind legs (${f.anatomi}), the cat ${actionPart}${propPart} in ${f.latar || "a clean natural setting"}, ${continuityLock}.`;
+                let p3 = `${f.kamera ? f.kamera + ". " : ""}${ratioNote} Lighting and mood: ${f.suasana || "soft natural daylight"}. ${bgControlStr}`;
+                let p4 = f.audio ? `Sound: ${f.audio}.` : "";
+                finalPrompt = [p1, p2, p3, p4].filter(Boolean).join(" ");
+            } else if (currentMode === "frames") {
+                // Mode Video Frames (Fokus pada gerakan dari Start Frame tanpa mengubah identitas)
+                let p1 = `${styleStr} video continuing seamlessly from the start frame. Keeping the exact cat appearance, collar, outfit, and proportions from the start frame, the cat moves smoothly upright on two hind legs (${f.anatomi}).`;
+                let actionPart = f.aksiUtama || "walks steadily forward";
+                let propPart = f.properti ? ` while firmly holding ${f.properti} throughout the shot` : "";
+                let p2 = `Action: the cat ${actionPart}${propPart}, ${continuityLock}.`;
+                let p3 = `${f.kamera ? "Camera: " + f.kamera + ". " : ""}${ratioNote} Maintain consistent ${f.suasana || "lighting"} and environment (${f.latar || "matching the start frame"}). ${bgControlStr}`;
+                let p4 = f.audio ? `Sound: ${f.audio}.` : "";
+                finalPrompt = [p1, p2, p3, p4].filter(Boolean).join(" ");
+            } else {
+                // Mode Image (Buat Still Image 9:16 untuk ganti baju/kostum dulu)
+                let p1 = `${styleStr} still photograph. ${f.karakter || "The cat"} from the reference image, preserving the exact face, fur texture, and details (${f.ciriFisik}), standing upright on two hind legs with its fluffy tail clearly visible behind.`;
+                let p2 = `${f.pakaian ? "Wearing " + f.pakaian + " neatly fitted over its fluffy fur" : "Keeping its natural fluffy appearance from the reference image"}${f.properti ? ", holding " + f.properti + " clearly in its front paw" : ""}.`;
+                let p3 = `Pose and expression: ${f.aksiUtama || "standing cheerfully looking slightly ahead"}. Setting: ${f.latar || "clean bright setting"}. ${ratioNote} Lighting: ${f.suasana || "soft even natural daylight"}. ${bgControlStr}`;
+                finalPrompt = [p1, p2, p3].filter(Boolean).join(" ");
+            }
+        } else {
+            // Output Bahasa Indonesia (tetap mengalir sinematik tanpa label kaku)
+            const styleStr = STYLE_MAP_ID[styleKey];
+            const bgControlStr = BG_CONTROL_ID[bgKey];
+            const ratioNote = safeZone
+                ? "Komposisi vertikal 9:16 dengan posisi kucing selalu berada di tengah layar (safe zone Reels) sehingga seluruh tubuh dan ekor terlihat jelas."
+                : "Komposisi sinematik seimbang dengan seluruh tubuh dan ekor terlihat jelas.";
+            const outfitIntro = f.pakaian
+                ? `mengenakan ${f.pakaian} secara konsisten`
+                : `dengan bulu alami tanpa pakaian tambahan sesuai foto referensi`;
+
+            if (currentMode === "image") {
+                finalPrompt = `${styleStr} berupa foto diam (still image). ${f.karakter} dari gambar referensi dengan wajah, tekstur bulu, dan ciri fisik sama persis (${f.ciriFisik}), berdiri tegak di atas dua kaki belakang dengan ekor lebat terlihat jelas di belakang, ${outfitIntro}${f.properti ? `, sambil memegang ${f.properti} dengan jelas di cakar depan` : ""}. Pose: ${f.aksiUtama}. Lokasi: ${f.latar}. ${ratioNote} Pencahayaan: ${f.suasana}. ${bgControlStr}`;
+            } else {
+                const modeIntro = currentMode === "frames"
+                    ? `${styleStr} yang bergerak mulus melanjutkan start frame dengan mempertahankan wajah, pakaian, dan proporsi yang sama persis.`
+                    : `${styleStr}. ${f.karakter} dari gambar referensi dengan wajah dan ciri fisik sama persis (${f.ciriFisik}), ${outfitIntro}.`;
+                finalPrompt = `${modeIntro} Bergerak tegak dengan dua kaki belakang (${f.anatomi}), ia ${f.aksiUtama}${f.properti ? ` sambil terus memegang ${f.properti} dengan stabil tanpa hilang sepanjang klip` : ""}, sementara ekor lebatnya tetap terlihat jelas mengayun di belakang. Lokasi: ${f.latar}. Kamera: ${f.kamera}. ${ratioNote} Pencahayaan: ${f.suasana}. ${bgControlStr}${f.audio ? ` Suara: ${f.audio}.` : ""}`;
+            }
+        }
+
+        document.getElementById("output").value = finalPrompt;
+        updateQualityBadge(finalPrompt);
+
+        btn.textContent = oldLabel;
         btn.disabled = false;
+        showToast("Prompt berhasil dirangkai!");
     }
 
-    function clearValues() {
-        document.getElementById('pakaian').value = "";
-        document.getElementById('alurCerita').value = "";
-        document.getElementById('latar').value = "";
-        document.getElementById('suasana').value = "";
-        document.getElementById('kamera').value = "";
-        document.getElementById('output').value = "";
+    function updateQualityBadge(text) {
+        const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+        const badge = document.getElementById("qualityBadge");
+        if (words === 0) {
+            badge.textContent = "Siap Generate";
+            badge.className = "badge";
+        } else if (words >= 45 && words <= 145) {
+            badge.textContent = `✅ Optimal untuk Flow (${words} kata)`;
+            badge.className = "badge";
+        } else if (words > 145) {
+            badge.textContent = `⚠️ Agak Panjang (${words} kata — ringkas aksinya)`;
+            badge.className = "badge warn";
+        } else {
+            badge.textContent = `ℹ️ Ringkas (${words} kata)`;
+            badge.className = "badge";
+        }
+    }
+
+    async function copyText(str, okMsg) {
+        if (!str || str === "Belum ada prompt tersimpan.") {
+            showToast("Belum ada prompt untuk disalin.");
+            return;
+        }
+        try {
+            await navigator.clipboard.writeText(str);
+            showToast(okMsg);
+        } catch (err) {
+            const ta = document.createElement("textarea");
+            ta.value = str;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand("copy");
+            document.body.removeChild(ta);
+            showToast(okMsg);
+        }
     }
 
     function copyPrompt() {
-        const outputTextarea = document.getElementById('output');
-        
-        if (outputTextarea.value === "") {
-            alert(translations[currentLang].alert_empty);
-            return;
-        }
-
-        outputTextarea.select();
-        outputTextarea.setSelectionRange(0, 99999); 
-
-        navigator.clipboard.writeText(outputTextarea.value).then(() => {
-            alert(translations[currentLang].alert_success);
-        }).catch(err => {
-            alert(translations[currentLang].alert_fail + err);
-        });
+        copyText(document.getElementById("output").value.trim(), "Prompt berhasil disalin ke Clipboard! 🚀");
     }
 
-    // Inisialisasi saat pertama web dibuka
-    window.onload = () => setLanguage(currentLang);
+    // Storyboard 3 Klip (LocalStorage)
+    function loadSlots() {
+        for (let i = 1; i <= 3; i++) {
+            const val = localStorage.getItem("flow_v2_slot_" + i);
+            document.getElementById("slot-" + i).textContent = val || "Belum ada prompt tersimpan.";
+        }
+    }
+
+    function saveToSlot(num) {
+        const val = document.getElementById("output").value.trim();
+        if (!val) {
+            showToast("Klik Generate Prompt dulu sebelum menyimpan ke slot!");
+            return;
+        }
+        localStorage.setItem("flow_v2_slot_" + num, val);
+        document.getElementById("slot-" + num).textContent = val;
+        showToast(`Disimpan ke Klip ${num}! 🎬`);
+    }
+
+    function copySlot(num) {
+        const val = localStorage.getItem("flow_v2_slot_" + num);
+        copyText(val, `Prompt Klip ${num} berhasil disalin! 📋`);
+    }
+
+    function clearSlot(num) {
+        localStorage.removeItem("flow_v2_slot_" + num);
+        document.getElementById("slot-" + num).textContent = "Belum ada prompt tersimpan.";
+        showToast(`Klip ${num} dihapus.`);
+    }
+
+    function copyAllSlots() {
+        const parts = [];
+        for (let i = 1; i <= 3; i++) {
+            const val = localStorage.getItem("flow_v2_slot_" + i);
+            if (val) parts.push(`=== KLIP ${i} ===\n${val}`);
+        }
+        if (parts.length === 0) {
+            showToast("Belum ada klip yang disimpan di Papan Cerita.");
+            return;
+        }
+        copyText(parts.join("\n\n"), "Semua klip tersimpan berhasil disalin! 🎬");
+    }
+
+    // Auto-save listener pada semua input
+    window.addEventListener("DOMContentLoaded", () => {
+        loadFormState();
+        setUILang(currentUILang);
+        setFlowMode(currentMode);
+        loadSlots();
+        checkWarnings();
+        updateActionCounter();
+
+        SAVED_FIELDS.forEach(id => {
+            document.getElementById(id).addEventListener("input", saveFormState);
+            document.getElementById(id).addEventListener("change", saveFormState);
+        });
+        document.getElementById("safeZoneReels").addEventListener("change", saveFormState);
+        document.getElementById("autoEnglish").addEventListener("change", saveFormState);
+    });
 </script>
 
 </body>
